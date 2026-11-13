@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../../app/theme/app_colors.dart';
 import 'package:mediscan_ai/features/authentication/signup_screen.dart';
+import 'package:mediscan_ai/features/dashboard/dashboard_screen.dart';
 
 
 class LoginScreen extends StatefulWidget {
@@ -26,22 +27,20 @@ class _LoginScreenState extends State<LoginScreen> {
 
   void _onLogin() {
     if (_formKey.currentState!.validate()) {
-      // In Phase 9, this connects to Firebase Auth!
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Logging in... Ready for Dashboard!'),
-          duration: Duration(seconds: 2),
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const DashboardScreen(userName: 'Ahmed'),
         ),
       );
     }
   }
 
   void _onContinueAsGuest() {
-    // Guest access: Instantly bypasses login for emergency medicine scanning
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Entering as Guest... Emergency Mode Active.'),
-        duration: Duration(seconds: 2),
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const DashboardScreen(userName: 'Guest'),
       ),
     );
   }
