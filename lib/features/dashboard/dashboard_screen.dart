@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../app/theme/app_colors.dart';
+import '../scan/camera_scan_screen.dart';
 
 /// MediScan AI - Main Dashboard Screen
 /// 100% Matching Layout, Proportions, Colors and Visual Structure
@@ -166,7 +167,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             title: "Scan Medicine",
                             subtitle: "OCR + AI detection",
                             onTap: () {
-                              _showFeedback("Scan Medicine (OCR + AI detection)");
+                              Navigator.push(context, MaterialPageRoute(builder: (context)=>CameraScanScreen()));
                             },
                           ),
 

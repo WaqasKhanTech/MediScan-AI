@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import '../../app/theme/app_colors.dart';
+import '../medicine_info/medicine_info_screen.dart';
 
 /// Screen 5: Camera Scan (OCR + AI Detection)
-/// Pixel-perfect implementation matching MediScan AI design
+/// 100% Matching Layout, HUD Reticle, Language Switcher, and Controls
 class CameraScanScreen extends StatefulWidget {
   const CameraScanScreen({super.key});
 
@@ -16,7 +17,7 @@ class _CameraScanScreenState extends State<CameraScanScreen>
   String _selectedLanguage = 'EN';
   bool _isFlashOn = false;
 
-  // Animation controller for the laser scan line
+  // Animation controller for the laser sweep line
   late AnimationController _laserController;
   late Animation<double> _laserAnimation;
 
@@ -25,10 +26,10 @@ class _CameraScanScreenState extends State<CameraScanScreen>
     super.initState();
     _laserController = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 2),
+      duration: const Duration(milliseconds: 2200),
     )..repeat(reverse: true);
 
-    _laserAnimation = Tween<double>(begin: 0.15, end: 0.85).animate(
+    _laserAnimation = Tween<double>(begin: -0.75, end: 0.75).animate(
       CurvedAnimation(parent: _laserController, curve: Curves.easeInOut),
     );
   }
@@ -51,7 +52,7 @@ class _CameraScanScreenState extends State<CameraScanScreen>
               padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
               child: Row(
                 children: [
-                  // Back Button (Rounded Square)
+                  // Back Button (Rounded Square Container)
                   InkWell(
                     onTap: () => Navigator.pop(context),
                     borderRadius: BorderRadius.circular(14),
@@ -88,14 +89,14 @@ class _CameraScanScreenState extends State<CameraScanScreen>
               ),
             ),
 
-            // ================= 2. VIEWFINDER / CAMERA SCAN RETICLE =================
+            // ================= 2. VIEWFINDER / CAMERA RETICLE =================
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 8.0),
                 child: Container(
                   width: double.infinity,
                   decoration: BoxDecoration(
-                    color: const Color(0xFF0D101E), // Dark camera feed canvas
+                    color: const Color(0xFF0C0E1A), // Dark camera feed placeholder
                     borderRadius: BorderRadius.circular(28),
                     border: Border.all(
                       color: const Color(0xFF1E233D),
@@ -106,7 +107,7 @@ class _CameraScanScreenState extends State<CameraScanScreen>
                     borderRadius: BorderRadius.circular(28),
                     child: Stack(
                       children: [
-                        // Reticle Corner Brackets (Custom Painter)
+                        // Reticle Corner Brackets (Custom Vector Painter)
                         CustomPaint(
                           size: Size.infinite,
                           painter: ScannerReticlePainter(
@@ -122,7 +123,7 @@ class _CameraScanScreenState extends State<CameraScanScreen>
                           animation: _laserAnimation,
                           builder: (context, child) {
                             return Align(
-                              alignment: Alignment(0, (_laserAnimation.value * 2) - 1),
+                              alignment: Alignment(0, _laserAnimation.value),
                               child: Container(
                                 height: 2.5,
                                 margin: const EdgeInsets.symmetric(horizontal: 36),
@@ -150,7 +151,7 @@ class _CameraScanScreenState extends State<CameraScanScreen>
                           },
                         ),
 
-                        // Guidance Text at the Bottom
+                        // Guidance Caption at Bottom of Frame
                         Positioned(
                           left: 0,
                           right: 0,
@@ -197,20 +198,23 @@ class _CameraScanScreenState extends State<CameraScanScreen>
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  // Upload Pill Button
+                  // Upload Button (Left)
                   _buildControlPill(
                     icon: "📁",
                     label: "Upload",
                     onTap: () {
-                      _showActionSnackbar("Select Medicine image from Gallery");
+                      _showActionSnackbar("Select Medicine photo from Gallery");
                     },
                   ),
 
-                  // Center Shutter Capture Button (Hero Blue Circle)
+                  // Center Capture Button (Hero Blue Circle)
                   GestureDetector(
                     onTap: () {
-                      _showActionSnackbar(
-                        "Capturing... Scanning with MediScan AI in $_selectedLanguage!",
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const MedicineInfoScreen(),
+                        ),
                       );
                     },
                     child: Container(
@@ -236,7 +240,7 @@ class _CameraScanScreenState extends State<CameraScanScreen>
                     ),
                   ),
 
-                  // Flash Pill Button
+                  // Flash Button (Right)
                   _buildControlPill(
                     icon: "💡",
                     label: "Flash",
@@ -246,7 +250,7 @@ class _CameraScanScreenState extends State<CameraScanScreen>
                         _isFlashOn = !_isFlashOn;
                       });
                       _showActionSnackbar(
-                        _isFlashOn ? "Flash ON" : "Flash OFF",
+                        _isFlashOn ? "Flash Turned ON" : "Flash Turned OFF",
                       );
                     },
                   ),
@@ -279,12 +283,12 @@ class _CameraScanScreenState extends State<CameraScanScreen>
           borderRadius: BorderRadius.circular(20),
           boxShadow: isSelected
               ? [
-                  BoxShadow(
-                    color: AppColors.brandBlue.withValues(alpha: 0.4),
-                    blurRadius: 10,
-                    offset: const Offset(0, 3),
-                  ),
-                ]
+            BoxShadow(
+              color: AppColors.brandBlue.withValues(alpha: 0.4),
+              blurRadius: 10,
+              offset: const Offset(0, 3),
+            ),
+          ]
               : null,
         ),
         child: Text(
@@ -345,14 +349,14 @@ class _CameraScanScreenState extends State<CameraScanScreen>
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        duration: const Duration(seconds: 2),
+        duration: const Duration(seconds: 1),
         behavior: SnackBarBehavior.floating,
       ),
     );
   }
 }
 
-/// Custom Painter for the 4 HUD Corner Brackets
+/// Custom Vector Painter for the 4 HUD Corner Brackets
 class ScannerReticlePainter extends CustomPainter {
   final Color cornerColor;
   final double strokeWidth;
