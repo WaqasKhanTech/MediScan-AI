@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mediscan_ai/features/allergy_warning/allergy_warning_screen.dart';
 
 class DrugInteractionScreen extends StatefulWidget {
   const DrugInteractionScreen({super.key});
@@ -162,9 +163,17 @@ class _DrugInteractionScreenState extends State<DrugInteractionScreen> {
                           ),
                         ),
                         onPressed: () {
-                          setState(() {
-                            _hasChecked = true;
-                          });
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const AllergyWarningScreen(
+                                medicineScanned: 'Amoxicillin',
+                                allergenContained: 'Penicillin',
+                                userAllergy: 'Penicillin',
+                                riskLevel: 'HIGH — DO NOT TAKE',
+                              )
+                            ),
+                          );
                         },
                         child: const Text(
                           'Check Allergy Alert!',
