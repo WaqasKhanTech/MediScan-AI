@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../app/theme/app_colors.dart';
-
+import 'package:mediscan_ai/features/drug_interaction/drug_interaction_screen.dart';
 /// Screen 6: Medicine Info Screen
 /// Displays OCR & AI detection results with medical guidelines,
 /// warnings, dosage, and quick actions.
@@ -198,10 +198,7 @@ class MedicineInfoScreen extends StatelessWidget {
                         height: 52,
                         child: ElevatedButton(
                           onPressed: () {
-                            _showSnackBar(
-                              context,
-                              "Checking drug interaction for $medicineName...",
-                            );
+                          Navigator.push(context, MaterialPageRoute(builder: (context)=>DrugInteractionScreen()));
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppColors.brandBlue,

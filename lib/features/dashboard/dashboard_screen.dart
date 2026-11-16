@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mediscan_ai/features/drug_interaction/drug_interaction_screen.dart';
 import '../../app/theme/app_colors.dart';
 import '../scan/camera_scan_screen.dart';
 
@@ -178,7 +179,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             title: "Drug Checker",
                             subtitle: "Interaction check",
                             onTap: () {
-                              _showFeedback("Drug Interaction Checker");
+                              Navigator.push(context, MaterialPageRoute(builder: (context)=>DrugInteractionScreen()));
                             },
                           ),
 
