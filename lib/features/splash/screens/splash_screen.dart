@@ -124,7 +124,7 @@ class _SplashScreenState extends State<SplashScreen> {
 }
 
 class _MedicinePill extends StatelessWidget {
-  const _MedicinePill({super.key});
+  const _MedicinePill();
 
   @override
   Widget build(BuildContext context) {

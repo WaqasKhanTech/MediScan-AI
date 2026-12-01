@@ -2,7 +2,6 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:mediscan_ai/features/authentication/login_screen.dart';
 import '../../../app/theme/app_colors.dart';
-import 'login_screen.dart';
 
 
 class SignUpScreen extends StatefulWidget {
