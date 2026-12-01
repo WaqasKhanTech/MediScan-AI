@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mediscan_ai/features/profile/profile_screen.dart';
 import '../../app/theme/app_colors.dart';
 import '../scan/camera_scan_screen.dart';
 
@@ -658,13 +659,7 @@ class _MedicineReminderScreenState extends State<MedicineReminderScreen> {
                 label: 'Profile',
                 isActive: false,
                 onTap: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Profile screen coming next'),
-                      duration: Duration(seconds: 1),
-                      behavior: SnackBarBehavior.floating,
-                    ),
-                  );
+                 Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>ProfileScreen()));
                 },
               ),
             ],

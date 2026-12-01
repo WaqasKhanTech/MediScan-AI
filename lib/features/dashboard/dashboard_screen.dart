@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mediscan_ai/features/drug_interaction/drug_interaction_screen.dart';
+import 'package:mediscan_ai/features/profile/profile_screen.dart';
 import '../../app/theme/app_colors.dart';
 import '../reminder/medicine_reminder_screen.dart';
 import '../scan/camera_scan_screen.dart';
@@ -377,6 +378,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
           );
           return;
+        }
+        if (index ==3){
+          Navigator.push(context, MaterialPageRoute(builder: (context)=>ProfileScreen()));
         }
         setState(() {
           _selectedNavIndex = index;
