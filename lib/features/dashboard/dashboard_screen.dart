@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mediscan_ai/features/drug_interaction/drug_interaction_screen.dart';
 import '../../app/theme/app_colors.dart';
+import '../reminder/medicine_reminder_screen.dart';
 import '../scan/camera_scan_screen.dart';
 
 /// MediScan AI - Main Dashboard Screen
@@ -190,7 +191,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             title: "Reminder",
                             subtitle: "Medicine alerts",
                             onTap: () {
-                              _showFeedback("Medicine Alerts & Reminder");
+                              Navigator.push(context, MaterialPageRoute(builder: (context)=>MedicineReminderScreen()));
                             },
                           ),
 
@@ -368,6 +369,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }) {
     return InkWell(
       onTap: () {
+        if (index == 2) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => MedicineReminderScreen(),
+            ),
+          );
+          return;
+        }
         setState(() {
           _selectedNavIndex = index;
         });
