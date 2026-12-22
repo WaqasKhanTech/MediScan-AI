@@ -1,26 +1,26 @@
 import 'package:sqflite/sqflite.dart';
-import 'core/database/medicine_seeder.dart';
 import 'package:flutter/material.dart';
 
 import 'app/app.dart';
 import 'core/database/database_helper.dart';
 import 'core/database/database_constants.dart';
+import 'core/database/medicine_seeder.dart';
+import 'features/medicine/data/medicine_dao.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Initialize the database
+  // 1. Initialize database
   final db = await DatabaseHelper.instance.database;
 
-  // Check database path
+  // 2. Check database path
   debugPrint('Database path: ${db.path}');
 
-  // Check database version
+  // 3. Check database version
   final version = await db.getVersion();
-
   debugPrint('Database version: $version');
 
-  // Verify medicines table
+  // 4. Verify medicines table
   final tables = await db.query(
     'sqlite_master',
     columns: ['name'],
@@ -36,20 +36,31 @@ Future<void> main() async {
   }
 
   debugPrint('Medicines table exists!');
+
+  // 5. Seed sample data
   await MedicineSeeder.seed(db);
 
   debugPrint('Sample data seeding completed!');
 
-  // Count medicine records
+  // 6. Count medicine records
   final result = await db.rawQuery(
     'SELECT COUNT(*) AS total '
         'FROM ${DatabaseConstants.medicinesTable}',
   );
 
-  debugPrint(
-    "Total medicines: ${result.first['total']}",
-  );
+  debugPrint("Total medicines: ${result.first['total']}");
 
-  // Start the existing MediScan AI application
+  // 7. Test Medicine DAO (NEW CODE)
+  final medicineDao = MedicineDao();
+
+  final medicines = await medicineDao.getAllMedicines();
+
+  for (final medicine in medicines) {
+    debugPrint(medicine.brandName);
+  }
+
+  debugPrint('DAO returned ${medicines.length} medicines');
+
+  // 8. Start MediScan AI
   runApp(const MediScanApp());
 }
