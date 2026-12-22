@@ -1,4 +1,5 @@
 import 'package:sqflite/sqflite.dart';
+import 'core/database/medicine_seeder.dart';
 import 'package:flutter/material.dart';
 
 import 'app/app.dart';
@@ -35,6 +36,9 @@ Future<void> main() async {
   }
 
   debugPrint('Medicines table exists!');
+  await MedicineSeeder.seed(db);
+
+  debugPrint('Sample data seeding completed!');
 
   // Count medicine records
   final result = await db.rawQuery(
