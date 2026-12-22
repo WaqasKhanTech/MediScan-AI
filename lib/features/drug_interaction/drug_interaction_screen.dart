@@ -211,7 +211,7 @@ class _DrugInteractionScreenState extends State<DrugInteractionScreen> {
               width: 44,
               height: 4,
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.35),
+                color: Colors.white.withValues(alpha: 0.35),
                 borderRadius: BorderRadius.circular(4),
               ),
             ),
@@ -272,7 +272,7 @@ class _DrugInteractionScreenState extends State<DrugInteractionScreen> {
               border: Border.all(color: const Color(0xFFE2E8F0), width: 1.2),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.02),
+                  color: Colors.black.withValues(alpha: 0.02),
                   blurRadius: 4,
                   offset: const Offset(0, 2),
                 ),

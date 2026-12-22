@@ -247,7 +247,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           color: Colors.white,
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.04),
+              color: Colors.black.withValues(alpha: 0.04),
               blurRadius: 10,
               offset: const Offset(0, -3),
             ),
@@ -315,14 +315,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
             boxShadow: isPrimary
                 ? [
               BoxShadow(
-                color: AppColors.brandBlue.withOpacity(0.35),
+                color: AppColors.brandBlue.withValues(alpha: 0.35),
                 blurRadius: 16,
                 offset: const Offset(0, 8),
               ),
             ]
                 : [
               BoxShadow(
-                color: Colors.black.withOpacity(0.02),
+                color: Colors.black.withValues(alpha: 0.02),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),

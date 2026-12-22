@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../app/theme/app_colors.dart';
 import 'dart:math' as math;
-import '../../onboarding//onboarding_screen.dart';
+import '../../onboarding/onboarding_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -55,7 +55,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   borderRadius: BorderRadius.circular(28),
                   boxShadow: [
                     BoxShadow(
-                      color: AppColors.brandBlue.withOpacity(0.35),
+                      color: AppColors.brandBlue.withValues(alpha: 0.35),
                       blurRadius: 20,
                       offset: Offset(0, 8),
                     ),
@@ -106,7 +106,7 @@ class _SplashScreenState extends State<SplashScreen> {
                         borderRadius: BorderRadius.circular(2),
                         boxShadow: [
                           BoxShadow(
-                            color: AppColors.progressActive.withOpacity(0.6),
+                            color: AppColors.progressActive.withValues(alpha: 0.6),
                             blurRadius: 6,
                           )
                         ]
@@ -149,7 +149,7 @@ class _MedicinePill extends StatelessWidget {
               width: 4,
               height: 12,
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.6),
+                color: Colors.white.withValues(alpha: 0.6),
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
