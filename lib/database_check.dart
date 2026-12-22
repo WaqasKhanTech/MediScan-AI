@@ -60,6 +60,47 @@ Future<void> main() async {
   }
 
   debugPrint('DAO returned ${medicines.length} medicines');
+  // Test an existing medicine
+  final foundMedicine = await medicineDao.getMedicineById('demo-03');
+
+  if (foundMedicine != null) {
+    debugPrint('Medicine found: ${foundMedicine.brandName}');
+    debugPrint('Generic name: ${foundMedicine.genericName}');
+    debugPrint('Medicine ID: ${foundMedicine.id}');
+  } else {
+    debugPrint('Medicine not found');
+  }
+
+// Test a medicine that does not exist
+  final missingMedicine = await medicineDao.getMedicineById('demo-99');
+
+  if (missingMedicine == null) {
+    debugPrint('Missing medicine test passed!');
+  }
+  // Test Medicine Search
+  final searchTests = {
+    'Medicine 03': 1,
+    'Generic 05': 1,
+    'Demo Company': 10,
+    'demo medicine 07': 1,
+    'Unknown Medicine': 0,
+    '': 0,
+    '%': 0,
+  };
+
+  for (final test in searchTests.entries) {
+    final results = await medicineDao.searchMedicines(test.key);
+
+    debugPrint(
+      'Search "${test.key}": ${results.length} results',
+    );
+
+    if (results.length != test.value) {
+      throw StateError('Search test failed: ${test.key}');
+    }
+  }
+
+  debugPrint('All medicine search checks passed!');
 
   // 8. Start MediScan AI
   runApp(const MediScanApp());
