@@ -1,6 +1,7 @@
 import 'package:mediscan_ai/core/database/database_helper.dart';
 import 'package:mediscan_ai/core/database/database_constants.dart';
 import 'package:mediscan_ai/features/medicine/models/medicine_model.dart';
+import 'package:sqflite/sqflite.dart';
 
 class MedicineDao {
   final DatabaseHelper _databaseHelper = DatabaseHelper.instance;
@@ -65,5 +66,63 @@ class MedicineDao {
     return rows.map((row) {
       return Medicine.fromJson(row);
     }).toList();
+  }
+  Map<String, Object?> _toDatabaseMap(Medicine medicine) {
+    medicine.validate();
+
+    return {
+      DatabaseConstants.id: medicine.id,
+      DatabaseConstants.brandName: medicine.brandName,
+      DatabaseConstants.genericName: medicine.genericName,
+      DatabaseConstants.activeIngredients:
+      medicine.activeIngredients.join(', '),
+      DatabaseConstants.company: medicine.company,
+      DatabaseConstants.category: medicine.category,
+      DatabaseConstants.uses: medicine.uses,
+      DatabaseConstants.dosageInfo: medicine.dosageInfo,
+      DatabaseConstants.sideEffects: medicine.sideEffects,
+      DatabaseConstants.warnings: medicine.warnings,
+      DatabaseConstants.isVerified: medicine.isVerified ? 1 : 0,
+      DatabaseConstants.dataSource: medicine.dataSource,
+    };
+  }
+  Future<void> insertMedicine(Medicine medicine) async {
+    final values = _toDatabaseMap(medicine);
+
+    final db = await _databaseHelper.database;
+
+    await db.insert(
+      DatabaseConstants.medicinesTable,
+      values,
+      conflictAlgorithm: ConflictAlgorithm.abort,
+    );
+  }
+  Future<int> updateMedicine(Medicine medicine) async {
+    final values = _toDatabaseMap(medicine);
+
+    values.remove(DatabaseConstants.id);
+
+    final db = await _databaseHelper.database;
+
+    return await db.update(
+      DatabaseConstants.medicinesTable,
+      values,
+      where: '${DatabaseConstants.id} = ?',
+      whereArgs: [medicine.id],
+      conflictAlgorithm: ConflictAlgorithm.abort,
+    );
+  }
+  Future<int> deleteMedicine(String id) async {
+    if (id.trim().isEmpty) {
+      throw ArgumentError('Medicine ID cannot be empty');
+    }
+
+    final db = await _databaseHelper.database;
+
+    return await db.delete(
+      DatabaseConstants.medicinesTable,
+      where: '${DatabaseConstants.id} = ?',
+      whereArgs: [id],
+    );
   }
 }
