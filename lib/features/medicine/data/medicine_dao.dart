@@ -4,7 +4,11 @@ import 'package:mediscan_ai/features/medicine/models/medicine_model.dart';
 import 'package:sqflite/sqflite.dart';
 
 class MedicineDao {
-  final DatabaseHelper _databaseHelper = DatabaseHelper.instance;
+  final DatabaseHelper _databaseHelper;
+
+  MedicineDao({DatabaseHelper? databaseHelper})
+      : _databaseHelper =
+      databaseHelper ?? DatabaseHelper.instance;
 
   // Retrieve all medicines
   Future<List<Medicine>> getAllMedicines() async {

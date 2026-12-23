@@ -6,8 +6,15 @@ import 'package:mediscan_ai/core/errors/app_exception.dart';
 import 'database_constants.dart';
 
 class DatabaseHelper {
-  // Private constructor
-  DatabaseHelper._();
+  final String? _testDatabasePath;
+
+// Normal application constructor
+  DatabaseHelper._() : _testDatabasePath = null;
+
+// Constructor for automated database testing
+  @visibleForTesting
+  DatabaseHelper.forTesting(String databasePath)
+      : _testDatabasePath = databasePath;
 
   // Singleton instance
   static final DatabaseHelper instance = DatabaseHelper._();
@@ -29,7 +36,8 @@ class DatabaseHelper {
           ? 'debug_${DatabaseConstants.databaseName}'
           : DatabaseConstants.databaseName;
 
-      final path = join(directory, databaseName);
+      final path = _testDatabasePath ??
+          join(directory, databaseName);
 
       return await openDatabase(
         path,
