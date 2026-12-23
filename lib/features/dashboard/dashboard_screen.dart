@@ -6,6 +6,7 @@ import 'package:mediscan_ai/features/profile/profile_screen.dart';
 import '../../app/theme/app_colors.dart';
 import '../reminder/medicine_reminder_screen.dart';
 import '../scan/camera_scan_screen.dart';
+import '../medicine_info/medicine_info_screen.dart';
 
 /// MediScan AI - Main Dashboard Screen
 /// 100% Matching Layout, Proportions, Colors and Visual Structure
@@ -358,6 +359,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         '${medicine.isVerified ? 'Source marked verified' : 'Unverified data'}',
                   ),
                   isThreeLine: true,
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => MedicineInfoScreen(
+                          medicine: medicine,
+                        ),
+                      ),
+                    );
+                  },
                 ),
               );
             }),
