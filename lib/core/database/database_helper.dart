@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:mediscan_ai/core/errors/app_exception.dart';
@@ -24,7 +25,11 @@ class DatabaseHelper {
     try {
       final directory = await getDatabasesPath();
 
-      final path = join(directory, DatabaseConstants.databaseName);
+      final databaseName = kDebugMode
+          ? 'debug_${DatabaseConstants.databaseName}'
+          : DatabaseConstants.databaseName;
+
+      final path = join(directory, databaseName);
 
       return await openDatabase(
         path,
