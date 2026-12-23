@@ -34,7 +34,7 @@ class DatabaseHelper {
 
       final databaseName = kDebugMode
           ? 'debug_${DatabaseConstants.databaseName}'
-          : DatabaseConstants.databaseName;
+          : 'release_${DatabaseConstants.databaseName}';
 
       final path = _testDatabasePath ??
           join(directory, databaseName);
