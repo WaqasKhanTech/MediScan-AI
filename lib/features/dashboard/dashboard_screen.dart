@@ -1,9 +1,12 @@
+import '../medicine/data/medicine_repository.dart';
+import '../medicine/models/medicine_model.dart';
 import 'package:flutter/material.dart';
 import 'package:mediscan_ai/features/drug_interaction/drug_interaction_screen.dart';
 import 'package:mediscan_ai/features/profile/profile_screen.dart';
 import '../../app/theme/app_colors.dart';
 import '../reminder/medicine_reminder_screen.dart';
 import '../scan/camera_scan_screen.dart';
+import '../medicine_info/medicine_info_screen.dart';
 
 /// MediScan AI - Main Dashboard Screen
 /// 100% Matching Layout, Proportions, Colors and Visual Structure
@@ -22,6 +25,21 @@ class DashboardScreen extends StatefulWidget {
 class _DashboardScreenState extends State<DashboardScreen> {
   int _selectedNavIndex = 0;
   final TextEditingController _searchController = TextEditingController();
+  final MedicineRepository _repository = MedicineRepository();
+
+  Future<List<Medicine>>? _searchFuture;
+
+
+
+  void _onSearchChanged(String value) {
+    final keyword = value.trim();
+
+    setState(() {
+      _searchFuture = keyword.isEmpty
+          ? null
+          : _repository.searchMedicines(keyword);
+    });
+  }
 
   @override
   void dispose() {
@@ -99,6 +117,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         Expanded(
                           child: TextField(
                             controller: _searchController,
+                            onChanged: _onSearchChanged,
                             style: const TextStyle(
                               color: AppColors.textWhite,
                               fontSize: 15,
@@ -138,7 +157,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 child: SingleChildScrollView(
                   physics: const BouncingScrollPhysics(),
                   padding: const EdgeInsets.fromLTRB(22, 26, 22, 24),
-                  child: Column(
+                  child: _searchFuture != null
+                      ? _buildSearchResults()
+                      : Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       // Section Header
@@ -289,6 +310,72 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ),
         ),
       ),
+    );
+  }
+
+  // Search results: loading, error, empty and success states.
+  Widget _buildSearchResults() {
+    return FutureBuilder<List<Medicine>>(
+      future: _searchFuture,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const Center(child: CircularProgressIndicator());
+        }
+
+        if (snapshot.hasError) {
+          return const Center(
+            child: Text('Unable to search medicines.'),
+          );
+        }
+
+        final medicines = snapshot.data ?? <Medicine>[];
+
+        if (medicines.isEmpty) {
+          return const Center(child: Text('No medicines found.'));
+        }
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'SEARCH RESULTS (${medicines.length})',
+              style: const TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'Development preview. Test data is not for medical use.',
+            ),
+            const SizedBox(height: 16),
+            ...medicines.map((medicine) {
+              return Card(
+                child: ListTile(
+                  leading: const Icon(Icons.medication),
+                  title: Text(medicine.brandName),
+                  subtitle: Text(
+                    '${medicine.genericName} · ${medicine.company}\n'
+                        '${medicine.isVerified ? 'Source marked verified' : 'Unverified data'}',
+                  ),
+                  isThreeLine: true,
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => MedicineInfoScreen(
+                          medicine: medicine,
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              );
+            }),
+          ],
+        );
+      },
     );
   }
 

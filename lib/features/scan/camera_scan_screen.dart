@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../app/theme/app_colors.dart';
-import '../medicine_info/medicine_info_screen.dart';
 
 /// Screen 5: Camera Scan (OCR + AI Detection)
 /// 100% Matching Layout, HUD Reticle, Language Switcher, and Controls
@@ -210,11 +209,8 @@ class _CameraScanScreenState extends State<CameraScanScreen>
                   // Center Capture Button (Hero Blue Circle)
                   GestureDetector(
                     onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const MedicineInfoScreen(),
-                        ),
+                      _showActionSnackbar(
+                        'Medicine scanning is not implemented yet.',
                       );
                     },
                     child: Container(

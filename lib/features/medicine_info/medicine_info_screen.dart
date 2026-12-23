@@ -1,28 +1,23 @@
 import 'package:flutter/material.dart';
 import '../../app/theme/app_colors.dart';
-import 'package:mediscan_ai/features/drug_interaction/drug_interaction_screen.dart';
-/// Screen 6: Medicine Info Screen
-/// Displays OCR & AI detection results with medical guidelines,
-/// warnings, dosage, and quick actions.
+import '../../core/constants/medical_disclaimers.dart';
+import '../medicine/models/medicine_model.dart';
+
+/// Displays the selected database record and its source information.
 class MedicineInfoScreen extends StatelessWidget {
-  final String medicineName;
-  final String chemicalName;
-  final String usage;
-  final String dosage;
-  final String sideEffects;
-  final String warning;
-  final String expiryDate;
+  final Medicine medicine;
 
   const MedicineInfoScreen({
     super.key,
-    this.medicineName = "Panadol",
-    this.chemicalName = "Paracetamol 500mg",
-    this.usage = "Pain relief & fever reduction",
-    this.dosage = "500mg every 6–8 hrs · Max 4g/day",
-    this.sideEffects = "Nausea · Liver damage (overdose)",
-    this.warning = "Avoid with alcohol · Liver patients must consult doctor",
-    this.expiryDate = "Dec 2026",
+    required this.medicine,
   });
+
+  String get medicineName => medicine.brandName;
+  String get chemicalName => medicine.genericName;
+  String get usage => medicine.uses;
+  String get dosage => medicine.dosageInfo;
+  String get sideEffects => medicine.sideEffects;
+  String get warning => medicine.warnings;
 
   @override
   Widget build(BuildContext context) {
@@ -96,26 +91,23 @@ class MedicineInfoScreen extends StatelessWidget {
 
                   const SizedBox(height: 14),
 
-                  // Tag Badges Row (Painkiller, ✓ Safe, Antipyretic)
-                  Row(
+                  // Dynamic medicine category and source status.
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
                     children: [
                       _buildTagBadge(
-                        label: "Painkiller",
+                        label: medicine.category,
                         bgColor: const Color(0xFF222B48),
                         textColor: const Color(0xFF5A84F8),
                       ),
-                      const SizedBox(width: 8),
                       _buildTagBadge(
-                        label: "✓ Safe",
-                        bgColor: const Color(0xFF0F392B),
-                        textColor: const Color(0xFF22C55E),
+                        label: medicine.isVerified
+                            ? 'Source marked verified'
+                            : 'Unverified data',
+                        bgColor: const Color(0xFF422006),
+                        textColor: const Color(0xFFFBBF24),
                         isBold: true,
-                      ),
-                      const SizedBox(width: 8),
-                      _buildTagBadge(
-                        label: "Antipyretic",
-                        bgColor: const Color(0xFF222B48),
-                        textColor: const Color(0xFF818CF8),
                       ),
                     ],
                   ),
@@ -139,44 +131,58 @@ class MedicineInfoScreen extends StatelessWidget {
                   padding: const EdgeInsets.fromLTRB(20, 26, 20, 20),
                   child: Column(
                     children: [
-                      // Card 1: USAGE
                       _buildDetailCard(
-                        label: "USAGE",
-                        value: usage,
+                        label: 'MANUFACTURER',
+                        value: medicine.company,
                       ),
-
                       const SizedBox(height: 14),
-
-                      // Card 2: DOSAGE
                       _buildDetailCard(
-                        label: "DOSAGE",
-                        value: dosage,
+                        label: 'ACTIVE INGREDIENTS',
+                        value: medicine.activeIngredients.join(', '),
                       ),
-
                       const SizedBox(height: 14),
-
-                      // Card 3: SIDE EFFECTS
+                      if (medicine.isVerified) ...[
+                        _buildDetailCard(
+                          label: 'USAGE',
+                          value: usage,
+                        ),
+                        const SizedBox(height: 14),
+                        _buildDetailCard(
+                          label: 'DOSAGE INFORMATION',
+                          value: dosage,
+                        ),
+                        const SizedBox(height: 14),
+                        _buildDetailCard(
+                          label: 'SIDE EFFECTS',
+                          value: sideEffects,
+                        ),
+                        const SizedBox(height: 14),
+                        _buildWarningCard(
+                          label: 'WARNING',
+                          warningText: warning,
+                        ),
+                      ] else
+                        _buildWarningCard(
+                          label: 'UNVERIFIED DATA',
+                          warningText:
+                          'This record is unverified. '
+                              'Do not use it to make medication decisions.',
+                        ),
+                      const SizedBox(height: 14),
                       _buildDetailCard(
-                        label: "SIDE EFFECTS",
-                        value: sideEffects,
+                        label: 'EXPIRY',
+                        value: 'Check the medicine packaging',
                       ),
-
                       const SizedBox(height: 14),
-
-                      // Card 4: WARNING (Amber Alert Card)
+                      _buildDetailCard(
+                        label: 'DATA SOURCE',
+                        value: medicine.dataSource,
+                      ),
+                      const SizedBox(height: 14),
                       _buildWarningCard(
-                        label: "WARNING",
-                        warningText: warning,
+                        label: 'DISCLAIMER',
+                        warningText: MedicalDisclaimers.generalSupportNotice,
                       ),
-
-                      const SizedBox(height: 14),
-
-                      // Card 5: EXPIRY
-                      _buildDetailCard(
-                        label: "EXPIRY",
-                        value: "$expiryDate ✅",
-                      ),
-
                       const SizedBox(height: 20),
                     ],
                   ),
@@ -197,9 +203,7 @@ class MedicineInfoScreen extends StatelessWidget {
                       child: SizedBox(
                         height: 52,
                         child: ElevatedButton(
-                          onPressed: () {
-                          Navigator.push(context, MaterialPageRoute(builder: (context)=>DrugInteractionScreen()));
-                          },
+                          onPressed: null,
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppColors.brandBlue,
                             foregroundColor: Colors.white,
@@ -227,12 +231,7 @@ class MedicineInfoScreen extends StatelessWidget {
                       child: SizedBox(
                         height: 52,
                         child: OutlinedButton(
-                          onPressed: () {
-                            _showSnackBar(
-                              context,
-                              "Setting medicine reminder for $medicineName...",
-                            );
-                          },
+                          onPressed: null,
                           style: OutlinedButton.styleFrom(
                             foregroundColor: AppColors.brandBlue,
                             side: const BorderSide(
@@ -264,7 +263,7 @@ class MedicineInfoScreen extends StatelessWidget {
     );
   }
 
-  // Tag Badge Widget (Painkiller, Safe, etc.)
+  // Reusable category and source status badge.
   Widget _buildTagBadge({
     required String label,
     required Color bgColor,
@@ -388,13 +387,4 @@ class MedicineInfoScreen extends StatelessWidget {
     );
   }
 
-  void _showSnackBar(BuildContext context, String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        duration: const Duration(seconds: 2),
-        behavior: SnackBarBehavior.floating,
-      ),
-    );
-  }
 }
