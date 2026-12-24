@@ -1,17 +1,34 @@
+import argparse
 import json
 from pathlib import Path
 from collections import Counter
 
 
-# Dataset location
+# Dataset locations
 BASE_DIR = Path(__file__).resolve().parent
-DATA_FILE = BASE_DIR / "raw" / "openfda_raw.json"
+
+ORIGINAL_FILE = BASE_DIR / "raw" / "openfda_raw.json"
+TARGETED_FILE = BASE_DIR / "raw" / "openfda_targeted_raw.json"
 
 
-def load_dataset():
-    """Load the original JSON dataset."""
+# Fields to inspect
+FIELDS = {
+    "Brand name": ("openfda", "brand_name"),
+    "Generic name": ("openfda", "generic_name"),
+    "Manufacturer": ("openfda", "manufacturer_name"),
+    "Indications": ("indications_and_usage",),
+    "Dosage information": ("dosage_and_administration",),
+    "Warnings": ("warnings",),
+    "Adverse reactions": ("adverse_reactions",),
+    "Drug interactions": ("drug_interactions",),
+    "Contraindications": ("contraindications",),
+}
 
-    with DATA_FILE.open("r", encoding="utf-8") as file:
+
+def load_dataset(file_path):
+    """Load and validate a JSON dataset."""
+
+    with file_path.open("r", encoding="utf-8") as file:
         data = json.load(file)
 
     if not isinstance(data, dict):
@@ -20,16 +37,16 @@ def load_dataset():
     records = data.get("results")
 
     if not isinstance(records, list) or not records:
-        raise ValueError("No records found in the dataset.")
+        raise ValueError("No records found.")
 
     if not all(isinstance(record, dict) for record in records):
-        raise ValueError("Invalid medicine record found.")
+        raise ValueError("Invalid labeling record.")
 
     return records
 
 
 def has_value(value):
-    """Check whether a field contains a meaningful value."""
+    """Check whether a field contains a value."""
 
     if value is None:
         return False
@@ -46,55 +63,62 @@ def has_value(value):
     return True
 
 
-def inspect_fields(records):
-    """Analyze the completeness of important fields."""
+def get_nested_value(record, path):
+    """Retrieve a value from a nested dictionary."""
 
-    fields = {
-        "Brand name": ("openfda", "brand_name"),
-        "Generic name": ("openfda", "generic_name"),
-        "Manufacturer": ("openfda", "manufacturer_name"),
-        "Indications": ("indications_and_usage",),
-        "Dosage information": ("dosage_and_administration",),
-        "Warnings": ("warnings",),
-        "Adverse reactions": ("adverse_reactions",),
-        "Drug interactions": ("drug_interactions",),
-        "Contraindications": ("contraindications",),
-    }
+    value = record
+
+    for key in path:
+        if not isinstance(value, dict):
+            return None
+
+        value = value.get(key)
+
+    return value
+
+
+def analyze_fields(records):
+    """Calculate field completeness."""
 
     total = len(records)
+    report = {}
 
-    print("\nFIELD COMPLETENESS")
-    print("-" * 60)
+    for label, path in FIELDS.items():
 
-    for label, path in fields.items():
-        available = 0
-
-        for record in records:
-            value = record
-
-            for key in path:
-                if isinstance(value, dict):
-                    value = value.get(key)
-                else:
-                    value = None
-                    break
-
-            if has_value(value):
-                available += 1
-
-        missing = total - available
-        percentage = (available / total) * 100
-
-        print(
-            f"{label:22} "
-            f"Available: {available:3} "
-            f"Missing: {missing:3} "
-            f"({percentage:.1f}%)"
+        available = sum(
+            has_value(get_nested_value(record, path))
+            for record in records
         )
+
+        report[label] = {
+            "available": available,
+            "missing": total - available,
+            "percentage": (available / total) * 100
+        }
+
+    identification_count = sum(
+        all(
+            has_value(get_nested_value(record, FIELDS[field]))
+            for field in (
+                "Brand name",
+                "Generic name",
+                "Manufacturer"
+            )
+        )
+        for record in records
+    )
+
+    report["Complete identification"] = {
+        "available": identification_count,
+        "missing": total - identification_count,
+        "percentage": (identification_count / total) * 100
+    }
+
+    return report
 
 
 def inspect_duplicates(records):
-    """Check repeated source record identifiers."""
+    """Analyze repeated source record identifiers."""
 
     ids = [
         record["id"]
@@ -111,30 +135,128 @@ def inspect_duplicates(records):
         if count > 1
     }
 
+    print(f"Records with IDs: {len(ids)}")
+    print(f"Records missing IDs: {len(records) - len(ids)}")
+    print(f"Unique IDs: {len(id_counts)}")
+    print(f"Repeated IDs: {len(repeated_ids)}")
+
     extra_records = sum(
         count - 1 for count in repeated_ids.values()
     )
 
-    print("\nDUPLICATE IDENTIFIER ANALYSIS")
-    print("-" * 60)
-    print(f"Records with IDs: {len(ids)}")
-    print(f"Unique IDs: {len(id_counts)}")
-    print(f"Repeated IDs: {len(repeated_ids)}")
     print(f"Additional repeated records: {extra_records}")
 
 
+def print_report(records):
+    """Display an individual dataset report."""
+
+    report = analyze_fields(records)
+
+    print(f"\nTotal labeling records: {len(records)}")
+    print("\nFIELD COMPLETENESS")
+    print("-" * 75)
+
+    for label, values in report.items():
+
+        print(
+            f"{label:25} "
+            f"Available: {values['available']:3} "
+            f"Missing: {values['missing']:3} "
+            f"({values['percentage']:.1f}%)"
+        )
+
+    print("\nDUPLICATE IDENTIFIER ANALYSIS")
+    print("-" * 75)
+
+    inspect_duplicates(records)
+
+
+def compare_datasets():
+    """Compare original and targeted datasets."""
+
+    original_records = load_dataset(ORIGINAL_FILE)
+    targeted_records = load_dataset(TARGETED_FILE)
+
+    original_report = analyze_fields(original_records)
+    targeted_report = analyze_fields(targeted_records)
+
+    print("\nDATASET COMPARISON")
+    print("=" * 75)
+
+    print(f"Original records: {len(original_records)}")
+    print(f"Targeted records: {len(targeted_records)}")
+
+    print(
+        f"\n{'Field':25} "
+        f"{'Original':>12} "
+        f"{'Targeted':>12} "
+        f"{'Change (pp)':>14}"
+    )
+
+    print("-" * 75)
+
+    for label in original_report:
+
+        before = original_report[label]["percentage"]
+        after = targeted_report[label]["percentage"]
+        difference = after - before
+
+        print(
+            f"{label:25} "
+            f"{before:>11.1f}% "
+            f"{after:>11.1f}% "
+            f"{difference:>+14.1f}"
+        )
+
+    print("\nORIGINAL DATASET IDENTIFIERS")
+    print("-" * 75)
+    inspect_duplicates(original_records)
+
+    print("\nTARGETED DATASET IDENTIFIERS")
+    print("-" * 75)
+    inspect_duplicates(targeted_records)
+
+
 def main():
-    print("=" * 60)
+
+    parser = argparse.ArgumentParser(
+        description="MediScan AI Dataset Inspection"
+    )
+
+    parser.add_argument(
+        "--targeted",
+        action="store_true",
+        help="Inspect the targeted dataset."
+    )
+
+    parser.add_argument(
+        "--compare",
+        action="store_true",
+        help="Compare original and targeted datasets."
+    )
+
+    args = parser.parse_args()
+
+    print("=" * 75)
     print("MediScan AI - Dataset Inspection")
-    print("=" * 60)
+    print("=" * 75)
 
     try:
-        records = load_dataset()
 
-        print(f"\nTotal labeling records: {len(records)}")
+        if args.compare:
+            compare_datasets()
 
-        inspect_fields(records)
-        inspect_duplicates(records)
+        else:
+
+            file_path = (
+                TARGETED_FILE
+                if args.targeted
+                else ORIGINAL_FILE
+            )
+
+            records = load_dataset(file_path)
+
+            print_report(records)
 
         print("\nDataset inspection completed successfully.")
 

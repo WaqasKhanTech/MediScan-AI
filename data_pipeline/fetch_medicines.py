@@ -1,5 +1,7 @@
+import argparse
 import json
 from pathlib import Path
+from urllib.parse import urlencode
 from urllib.request import urlopen
 from urllib.error import HTTPError, URLError
 
@@ -9,19 +11,41 @@ API_URL = "https://api.fda.gov/drug/label.json"
 RECORD_LIMIT = 50
 TIMEOUT = 60
 
+SEARCH_QUERY = (
+    "_exists_:openfda.brand_name AND "
+    "_exists_:openfda.generic_name AND "
+    "_exists_:openfda.manufacturer_name"
+)
+
 
 # File configuration
 BASE_DIR = Path(__file__).resolve().parent
 RAW_DIR = BASE_DIR / "raw"
-OUTPUT_FILE = RAW_DIR / "openfda_raw.json"
+
+ORIGINAL_FILE = RAW_DIR / "openfda_raw.json"
+TARGETED_FILE = RAW_DIR / "openfda_targeted_raw.json"
 
 
-def fetch_medicines():
+def build_api_url(targeted=False):
+    """Build the API URL with optional server-side filtering."""
+
+    params = {
+        "limit": RECORD_LIMIT
+    }
+
+    if targeted:
+        params["search"] = SEARCH_QUERY
+
+    return f"{API_URL}?{urlencode(params)}"
+
+
+def fetch_medicines(targeted=False):
     """Download medicine labeling records from openFDA."""
 
-    url = f"{API_URL}?limit={RECORD_LIMIT}"
+    url = build_api_url(targeted)
 
     print("Connecting to openFDA API...")
+    print(f"API URL: {url}")
 
     with urlopen(url, timeout=TIMEOUT) as response:
         data = json.load(response)
@@ -34,30 +58,64 @@ def fetch_medicines():
     if not isinstance(results, list) or not results:
         raise ValueError("No medicine records found.")
 
+    if not all(isinstance(record, dict) for record in results):
+        raise ValueError("Invalid labeling record.")
+
     print(f"Downloaded {len(results)} labeling records.")
 
     return data
 
 
-def save_dataset(data):
-    """Save the original API response as JSON."""
+def save_dataset(data, output_file):
+    """Save the complete API response as JSON."""
 
     RAW_DIR.mkdir(parents=True, exist_ok=True)
 
-    with OUTPUT_FILE.open("w", encoding="utf-8") as file:
-        json.dump(data, file, indent=2, ensure_ascii=False)
+    temp_file = output_file.with_suffix(".tmp")
 
-    print(f"Dataset saved to: {OUTPUT_FILE}")
+    with temp_file.open("w", encoding="utf-8") as file:
+        json.dump(
+            data,
+            file,
+            indent=2,
+            ensure_ascii=False
+        )
+
+    temp_file.replace(output_file)
+
+    print(f"Dataset saved to: {output_file}")
 
 
 def main():
-    print("=" * 50)
+    parser = argparse.ArgumentParser(
+        description="MediScan AI Medicine Data Extraction"
+    )
+
+    parser.add_argument(
+        "--targeted",
+        action="store_true",
+        help="Request records containing identification fields."
+    )
+
+    args = parser.parse_args()
+
+    output_file = (
+        TARGETED_FILE if args.targeted else ORIGINAL_FILE
+    )
+
+    print("=" * 60)
     print("MediScan AI - Medicine Data Extraction")
-    print("=" * 50)
+    print("=" * 60)
+
+    if args.targeted:
+        print("Extraction mode: Targeted")
+    else:
+        print("Extraction mode: Original")
 
     try:
-        data = fetch_medicines()
-        save_dataset(data)
+        data = fetch_medicines(args.targeted)
+
+        save_dataset(data, output_file)
 
         print("Data extraction completed successfully.")
 
