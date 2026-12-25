@@ -6,8 +6,10 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../app/theme/app_colors.dart';
 import 'services/image_service.dart';
+import 'services/ocr_service.dart';
+import 'services/mlkit_ocr_service.dart';
 
-/// Camera and Gallery Medicine Image Acquisition
+/// Camera, Gallery and OCR Medicine Scanner
 class CameraScanScreen extends StatefulWidget {
   const CameraScanScreen({super.key});
 
@@ -20,17 +22,21 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
 
   final ImageService _imageService = ImageService();
 
+  final OcrService _ocrService = MlKitOcrService();
+
   XFile? _selectedImage;
 
   bool _isPicking = false;
 
-  String _selectedLanguage = 'EN';
+  bool _isRecognizing = false;
+
+  bool get _isBusy => _isPicking || _isRecognizing;
 
   // ================= IMAGE SELECTION METHOD =================
 
   Future<void> _pickImage(ImageSource source) async {
-    // Prevent multiple image selection requests.
-    if (_isPicking) return;
+    // Prevent simultaneous image selection and OCR.
+    if (_isBusy) return;
 
     setState(() {
       _isPicking = true;
@@ -67,6 +73,153 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
       if (mounted) {
         setState(() {
           _isPicking = false;
+        });
+      }
+    }
+  }
+
+  // ================= OCR TEXT RECOGNITION =================
+
+  Future<void> _recognizeText() async {
+    final image = _selectedImage;
+
+    // Ensure an image is selected and no operation is running.
+    if (image == null || _isBusy) return;
+
+    setState(() {
+      _isRecognizing = true;
+    });
+
+    try {
+      // Send the image to our OCR service.
+      final result = await _ocrService.recognizeText(image.path);
+
+      if (!mounted) return;
+
+      // Handle images with no readable text.
+      if (result.isEmpty) {
+        _showActionSnackbar(
+          'No readable text found. Please try a clearer image.',
+        );
+
+        return;
+      }
+
+      // Display the OCR result.
+      await showDialog<void>(
+        context: context,
+        builder: (dialogContext) {
+          return AlertDialog(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+            ),
+
+            title: const Row(
+              children: [
+                Icon(Icons.document_scanner_outlined, color: Colors.blue),
+
+                SizedBox(width: 10),
+
+                Expanded(
+                  child: Text(
+                    'Extracted Text',
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  ),
+                ),
+              ],
+            ),
+
+            content: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // OCR processing time.
+                  Text(
+                    'Processing time: '
+                    '${result.processingTimeMs} ms',
+                    style: const TextStyle(fontSize: 13, color: Colors.grey),
+                  ),
+
+                  const SizedBox(height: 8),
+
+                  // Number of recognized lines.
+                  Text(
+                    'Recognized lines: ${result.lines.length}',
+                    style: const TextStyle(fontSize: 13, color: Colors.grey),
+                  ),
+
+                  const SizedBox(height: 16),
+
+                  // Medical safety notice.
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFFF4D6),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: const Text(
+                      'Raw OCR output — not a confirmed '
+                      'medicine identity.',
+                      style: TextStyle(color: Color(0xFF92400E), fontSize: 12),
+                    ),
+                  ),
+
+                  const SizedBox(height: 16),
+
+                  const Divider(),
+
+                  const SizedBox(height: 8),
+
+                  // Display complete extracted text.
+                  SelectableText(
+                    result.rawText,
+                    style: const TextStyle(fontSize: 15, height: 1.6),
+                  ),
+                ],
+              ),
+            ),
+
+            actions: [
+              // Copy OCR text.
+              TextButton.icon(
+                onPressed: () async {
+                  await Clipboard.setData(ClipboardData(text: result.rawText));
+
+                  if (!mounted) return;
+
+                  _showActionSnackbar('Extracted text copied.');
+                },
+                icon: const Icon(Icons.copy_rounded, size: 18),
+                label: const Text('Copy'),
+              ),
+
+              // Close result dialog.
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(dialogContext);
+                },
+                child: const Text('Close'),
+              ),
+            ],
+          );
+        },
+      );
+    } on PlatformException catch (error) {
+      debugPrint('OCR platform error: ${error.code}');
+
+      if (!mounted) return;
+
+      _showActionSnackbar('Unable to process the image. Please try again.');
+    } catch (error) {
+      if (!mounted) return;
+
+      _showActionSnackbar('Text recognition failed. Please try again.');
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isRecognizing = false;
         });
       }
     }
@@ -153,7 +306,44 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
 
             const SizedBox(height: 14),
 
-            // ================= 3. LANGUAGE SELECTOR =================
+            // ================= 3. EXTRACT TEXT BUTTON =================
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: SizedBox(
+                width: double.infinity,
+                height: 52,
+                child: ElevatedButton.icon(
+                  onPressed: _selectedImage == null || _isBusy
+                      ? null
+                      : _recognizeText,
+
+                  icon: const Icon(Icons.document_scanner_outlined, size: 22),
+
+                  label: Text(
+                    _isRecognizing ? 'Recognizing Text...' : 'Extract Text',
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.brandBlue,
+                    foregroundColor: Colors.white,
+                    disabledBackgroundColor: AppColors.dashboardSearchBg,
+                    disabledForegroundColor: Colors.white38,
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 14),
+
+            // ================= 4. LANGUAGE SELECTOR =================
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -167,7 +357,7 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
 
             const SizedBox(height: 20),
 
-            // ================= 4. BOTTOM ACTION CONTROLS =================
+            // ================= 5. BOTTOM ACTION CONTROLS =================
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20.0),
               child: Row(
@@ -178,7 +368,7 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
                   _buildControlPill(
                     icon: '📁',
                     label: 'Upload',
-                    onTap: _isPicking
+                    onTap: _isBusy
                         ? null
                         : () {
                             _pickImage(ImageSource.gallery);
@@ -187,7 +377,7 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
 
                   // Camera Capture Button
                   GestureDetector(
-                    onTap: _isPicking
+                    onTap: _isBusy
                         ? null
                         : () {
                             _pickImage(ImageSource.camera);
@@ -197,7 +387,7 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
                       height: 72,
                       decoration: BoxDecoration(
                         color: AppColors.brandBlue.withValues(
-                          alpha: _isPicking ? 0.5 : 1.0,
+                          alpha: _isBusy ? 0.5 : 1.0,
                         ),
                         shape: BoxShape.circle,
                         boxShadow: [
@@ -219,11 +409,12 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
                   _buildControlPill(
                     icon: '💡',
                     label: 'Flash',
-                    onTap: _isPicking
+                    onTap: _isBusy
                         ? null
                         : () {
                             _showActionSnackbar(
-                              'Use the flash controls in your device camera.',
+                              'Use the flash controls in '
+                              'your device camera.',
                             );
                           },
                   ),
@@ -246,7 +437,7 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
     return Stack(
       fit: StackFit.expand,
       children: [
-        // Display the selected image.
+        // Display the selected medicine image.
         if (image != null)
           Image.file(
             File(image.path),
@@ -264,7 +455,7 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
               );
             },
           )
-        // Display placeholder when no image exists.
+        // Placeholder when no image is selected.
         else ...[
           CustomPaint(
             painter: ScannerReticlePainter(
@@ -305,12 +496,30 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
           ),
         ],
 
-        // Display loading overlay during image selection.
-        if (_isPicking)
-          const ColoredBox(
+        // Loading overlay for image selection and OCR.
+        if (_isBusy)
+          ColoredBox(
             color: Colors.black54,
             child: Center(
-              child: CircularProgressIndicator(color: Color(0xFF5A84F8)),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const CircularProgressIndicator(color: Color(0xFF5A84F8)),
+
+                  const SizedBox(height: 16),
+
+                  Text(
+                    _isRecognizing
+                        ? 'Recognizing text...'
+                        : 'Selecting image...',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
       ],
@@ -320,20 +529,27 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
   // ================= LANGUAGE PILL BUILDER =================
 
   Widget _buildLanguagePill(String language, {bool isEnglish = false}) {
-    final bool isSelected = _selectedLanguage == language;
+    // Only English/Latin-script OCR is implemented.
+    final bool isSelected = isEnglish;
 
     return GestureDetector(
-      onTap: () {
-        setState(() {
-          _selectedLanguage = language;
-        });
-      },
+      onTap: _isBusy
+          ? null
+          : () {
+              if (!isEnglish) {
+                _showActionSnackbar('This OCR language is not supported yet.');
+              }
+            },
+
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+
         decoration: BoxDecoration(
           color: isSelected ? AppColors.brandBlue : AppColors.dashboardSearchBg,
+
           borderRadius: BorderRadius.circular(20),
+
           boxShadow: isSelected
               ? [
                   BoxShadow(
@@ -344,11 +560,14 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
                 ]
               : null,
         ),
+
         child: Text(
           language,
           style: TextStyle(
             color: isSelected ? Colors.white : const Color(0xFF8E95A5),
+
             fontSize: isEnglish ? 13 : 14,
+
             fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
           ),
         ),
@@ -366,13 +585,16 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(24),
+
       child: Container(
         height: 48,
         padding: const EdgeInsets.symmetric(horizontal: 14),
+
         decoration: BoxDecoration(
           color: AppColors.dashboardSearchBg,
           borderRadius: BorderRadius.circular(24),
         ),
+
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -382,8 +604,8 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
 
             Text(
               label,
-              style: const TextStyle(
-                color: Colors.white,
+              style: TextStyle(
+                color: onTap == null ? Colors.white38 : Colors.white,
                 fontSize: 14,
                 fontWeight: FontWeight.w700,
                 letterSpacing: -0.2,
