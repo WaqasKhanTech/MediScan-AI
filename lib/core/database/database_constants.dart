@@ -4,10 +4,12 @@ class DatabaseConstants {
 
   // Database configuration
   static const String databaseName = 'mediscan.db';
-  static const int databaseVersion = 1;
+  static const int databaseVersion = 3;
 
-  // Table name
+  // Table names
   static const String medicinesTable = 'medicines';
+
+  static const String labelCandidatesTable = 'medicine_label_candidates';
 
   // Medicine table columns
   static const String id = 'id';
@@ -22,4 +24,14 @@ class DatabaseConstants {
   static const String warnings = 'warnings';
   static const String isVerified = 'is_verified';
   static const String dataSource = 'data_source';
+
+  // Label candidate table columns
+  static const String sourceRecordId = 'source_record_id';
+  static const String sourceName = 'source_name';
+  static const String sourceMarket = 'source_market';
+  static const String payloadJson = 'payload_json';
+
+  static const String verificationStatus = 'verification_status';
+
+  static const String clinicalUseAllowed = 'clinical_use_allowed';
 }

@@ -64,7 +64,11 @@ def expected_search_values(values):
     return list(dict.fromkeys(normalized))
 
 
-def validate_dataset(raw_data, processed_data):
+def validate_dataset(
+        raw_data,
+        processed_data,
+        expected_source_filename=RAW_FILE.name
+):
     """Validate processed records against the raw dataset."""
 
     raw_records = raw_data["results"]
@@ -82,7 +86,7 @@ def validate_dataset(raw_data, processed_data):
     if processed_data.get("record_count") != len(processed_records):
         errors.append("Incorrect declared record count.")
 
-    if processed_data.get("source_file") != RAW_FILE.name:
+    if processed_data.get("source_file") != expected_source_filename:
         errors.append("Incorrect source filename.")
 
     if processed_data.get("source_metadata") != raw_data.get("meta"):
