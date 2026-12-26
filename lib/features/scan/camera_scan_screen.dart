@@ -13,6 +13,7 @@ import 'services/mlkit_ocr_service.dart';
 import 'services/text_normalizer.dart';
 import 'services/medicine_candidate_extractor.dart';
 import 'services/medicine_identification_service.dart';
+import 'services/match_assessment_service.dart';
 
 /// Camera, Gallery and OCR Medicine Scanner
 class CameraScanScreen extends StatefulWidget {
@@ -41,6 +42,10 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
       MedicineIdentificationService(
         loadMedicines: MedicineRepository().getAllMedicines,
       );
+
+  // Lesson 10: Assess name matches and competing suggestions.
+  final MatchAssessmentService _matchAssessmentService =
+      MatchAssessmentService();
 
   XFile? _selectedImage;
 
@@ -150,7 +155,15 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
 
       final matches = identificationMatches;
 
-      // STEP 7: Display OCR results and possible database matches.
+      // STEP 7: Assess the available name-match evidence.
+      // Do not treat database failure as a successful no-match search.
+      final assessment = matches == null
+          ? null
+          : _matchAssessmentService.assess(matches);
+
+      final scoreMargin = assessment?.scoreMarginPercentagePoints;
+
+      // STEP 8: Display OCR results, assessment and possible matches.
       await showDialog<void>(
         context: context,
         builder: (dialogContext) {
@@ -365,6 +378,106 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
                   const Divider(),
 
                   const SizedBox(height: 8),
+
+                  // ================= MATCH ASSESSMENT =================
+                  if (assessment != null) ...[
+                    const Text(
+                      'Match Assessment',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+
+                    const SizedBox(height: 10),
+
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFEFF6FF),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            candidateResult.hasNameCandidates
+                                ? assessment.statusLabel
+                                : 'No readable name candidates',
+                            style: const TextStyle(
+                              color: Color(0xFF1E3A8A),
+                              fontWeight: FontWeight.bold,
+                              fontSize: 15,
+                            ),
+                          ),
+
+                          const SizedBox(height: 8),
+
+                          Text(
+                            'Exact name matches: ${assessment.exactMatchCount}',
+                            style: const TextStyle(color: Color(0xFF1E3A8A)),
+                          ),
+
+                          Text(
+                            'Total possible records: '
+                            '${assessment.rankedMatches.length}',
+                            style: const TextStyle(color: Color(0xFF1E3A8A)),
+                          ),
+
+                          if (scoreMargin != null)
+                            Text(
+                              'Score margin: '
+                              '${scoreMargin.toStringAsFixed(2)} '
+                              'percentage points',
+                              style: const TextStyle(color: Color(0xFF1E3A8A)),
+                            ),
+
+                          if (assessment.isAmbiguous) ...[
+                            const SizedBox(height: 8),
+
+                            const Text(
+                              'Multiple plausible matches exist. '
+                              'No preferred medicine has been selected.',
+                              style: TextStyle(color: Color(0xFF92400E)),
+                            ),
+                          ] else if (assessment.hasMatches) ...[
+                            const SizedBox(height: 8),
+
+                            const Text(
+                              'A leading name match is available for review.',
+                              style: TextStyle(color: Color(0xFF1E3A8A)),
+                            ),
+                          ],
+
+                          if (assessment.hasCloseAlternative) ...[
+                            const SizedBox(height: 8),
+
+                            const Text(
+                              'Close competing name matches are available.',
+                              style: TextStyle(color: Color(0xFF92400E)),
+                            ),
+                          ],
+
+                          const SizedBox(height: 8),
+
+                          const Text(
+                            'Medicine identity and strength remain unconfirmed.',
+                            style: TextStyle(
+                              color: Color(0xFF92400E),
+                              fontSize: 12,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    const Divider(),
+
+                    const SizedBox(height: 8),
+                  ],
 
                   // ================= DATABASE MATCHES =================
                   const Row(
