@@ -9,6 +9,7 @@ import 'services/image_service.dart';
 import 'services/ocr_service.dart';
 import 'services/mlkit_ocr_service.dart';
 import 'services/text_normalizer.dart';
+import 'services/medicine_candidate_extractor.dart';
 
 /// Camera, Gallery and OCR Medicine Scanner
 class CameraScanScreen extends StatefulWidget {
@@ -27,6 +28,10 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
 
   // NEW: Text normalization service.
   final TextNormalizer _textNormalizer = const TextNormalizer();
+
+  // Lesson 7: Medicine candidate extraction service.
+  final MedicineCandidateExtractor _candidateExtractor =
+      const MedicineCandidateExtractor();
 
   XFile? _selectedImage;
 
@@ -117,7 +122,10 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
       // STEP 4: Generate unique search terms from OCR lines.
       final searchTerms = _textNormalizer.buildSearchTerms(result.lines);
 
-      // STEP 5: Display raw and normalized OCR results.
+      // STEP 5: Extract unconfirmed name and strength candidates.
+      final candidateResult = _candidateExtractor.extract(result.lines);
+
+      // STEP 6: Display OCR results and extracted candidates.
       await showDialog<void>(
         context: context,
         builder: (dialogContext) {
@@ -254,6 +262,77 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
                         ? 'No normalized text available.'
                         : normalizedText,
                     style: const TextStyle(fontSize: 15, height: 1.6),
+                  ),
+
+                  const SizedBox(height: 16),
+
+                  const Divider(),
+
+                  const SizedBox(height: 8),
+
+                  // ================= MEDICINE NAME CANDIDATES =================
+                  const Row(
+                    children: [
+                      Icon(
+                        Icons.medication_outlined,
+                        color: Colors.green,
+                        size: 20,
+                      ),
+
+                      SizedBox(width: 8),
+
+                      Expanded(
+                        child: Text(
+                          'Medicine Name Candidates',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 10),
+
+                  SelectableText(
+                    candidateResult.nameCandidates.isEmpty
+                        ? 'No name candidates found.'
+                        : candidateResult.nameCandidates
+                              .map((candidate) => candidate.text)
+                              .join('\n'),
+                    style: const TextStyle(fontSize: 15, height: 1.6),
+                  ),
+
+                  const SizedBox(height: 16),
+
+                  const Divider(),
+
+                  const SizedBox(height: 8),
+
+                  // ================= STRENGTH CANDIDATES =================
+                  const Text(
+                    'Strength Candidates',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  ),
+
+                  const SizedBox(height: 10),
+
+                  SelectableText(
+                    candidateResult.strengthCandidates.isEmpty
+                        ? 'No strength candidates found.'
+                        : candidateResult.strengthCandidates
+                              .map((candidate) => candidate.text)
+                              .join('\n'),
+                    style: const TextStyle(fontSize: 15, height: 1.6),
+                  ),
+
+                  const SizedBox(height: 10),
+
+                  const Text(
+                    'Unconfirmed candidates. No database match '
+                    'has been performed.',
+                    style: TextStyle(color: Color(0xFF92400E), fontSize: 12),
                   ),
 
                   const SizedBox(height: 16),
