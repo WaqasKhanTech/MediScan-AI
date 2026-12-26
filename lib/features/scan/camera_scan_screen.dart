@@ -5,11 +5,14 @@ import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../app/theme/app_colors.dart';
+import '../medicine/data/medicine_repository.dart';
+import 'models/medicine_identification_match.dart';
 import 'services/image_service.dart';
 import 'services/ocr_service.dart';
 import 'services/mlkit_ocr_service.dart';
 import 'services/text_normalizer.dart';
 import 'services/medicine_candidate_extractor.dart';
+import 'services/medicine_identification_service.dart';
 
 /// Camera, Gallery and OCR Medicine Scanner
 class CameraScanScreen extends StatefulWidget {
@@ -32,6 +35,12 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
   // Lesson 7: Medicine candidate extraction service.
   final MedicineCandidateExtractor _candidateExtractor =
       const MedicineCandidateExtractor();
+
+  // Lesson 9: Connect the matcher to the SQLite medicine repository.
+  final MedicineIdentificationService _identificationService =
+      MedicineIdentificationService(
+        loadMedicines: MedicineRepository().getAllMedicines,
+      );
 
   XFile? _selectedImage;
 
@@ -125,7 +134,23 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
       // STEP 5: Extract unconfirmed name and strength candidates.
       final candidateResult = _candidateExtractor.extract(result.lines);
 
-      // STEP 6: Display OCR results and extracted candidates.
+      // STEP 6: Compare candidates with SQLite medicine records.
+      List<MedicineIdentificationMatch>? identificationMatches;
+
+      try {
+        identificationMatches = await _identificationService.identify(
+          candidateResult.nameCandidates,
+        );
+      } catch (_) {
+        // Keep OCR results available even if database access fails.
+        debugPrint('Medicine database lookup failed.');
+      }
+
+      if (!mounted) return;
+
+      final matches = identificationMatches;
+
+      // STEP 7: Display OCR results and possible database matches.
       await showDialog<void>(
         context: context,
         builder: (dialogContext) {
@@ -330,8 +355,118 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
                   const SizedBox(height: 10),
 
                   const Text(
-                    'Unconfirmed candidates. No database match '
-                    'has been performed.',
+                    'Extracted names and strengths are unconfirmed. '
+                    'Strengths have not been verified against the database.',
+                    style: TextStyle(color: Color(0xFF92400E), fontSize: 12),
+                  ),
+
+                  const SizedBox(height: 16),
+
+                  const Divider(),
+
+                  const SizedBox(height: 8),
+
+                  // ================= DATABASE MATCHES =================
+                  const Row(
+                    children: [
+                      Icon(Icons.storage_rounded, color: Colors.blue, size: 20),
+
+                      SizedBox(width: 8),
+
+                      Expanded(
+                        child: Text(
+                          'Possible Database Matches',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 10),
+
+                  if (matches == null)
+                    const Text(
+                      'Medicine database lookup is unavailable. '
+                      'Please try again.',
+                    )
+                  else if (!candidateResult.hasNameCandidates)
+                    const Text('No readable name candidates to search.')
+                  else if (matches.isEmpty)
+                    const Text('No matching medicine records found.')
+                  else ...[
+                    Text('${matches.length} possible record(s)'),
+
+                    const SizedBox(height: 10),
+
+                    ...matches.take(10).map((match) {
+                      return Card(
+                        child: Padding(
+                          padding: const EdgeInsets.all(12),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                match.medicine.brandName,
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+
+                              const SizedBox(height: 6),
+
+                              Text('Generic: ${match.medicine.genericName}'),
+
+                              Text('OCR candidate: ${match.candidate.text}'),
+
+                              Text('Matched field: ${match.matchedField.name}'),
+
+                              Text(
+                                'Name similarity: '
+                                '${match.similarityPercentage.toStringAsFixed(1)}%',
+                              ),
+
+                              Text(
+                                match.isExact
+                                    ? 'Exact text match'
+                                    : 'Fuzzy name suggestion',
+                              ),
+
+                              Text('Source: ${match.medicine.dataSource}'),
+
+                              const SizedBox(height: 8),
+
+                              Text(
+                                match.medicine.isVerified
+                                    ? 'Reference marked verified. '
+                                          'Scan identity is not confirmed.'
+                                    : 'Unverified reference. '
+                                          'Not for medical use.',
+                                style: const TextStyle(
+                                  color: Color(0xFF92400E),
+                                  fontSize: 12,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    }),
+
+                    if (matches.length > 10)
+                      Text(
+                        'Showing the first 10 of ${matches.length} results.',
+                      ),
+                  ],
+
+                  const SizedBox(height: 12),
+
+                  const Text(
+                    'Name similarity does not confirm medicine identity, '
+                    'strength or suitability.',
                     style: TextStyle(color: Color(0xFF92400E), fontSize: 12),
                   ),
 
@@ -367,7 +502,7 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
                   const SizedBox(height: 10),
 
                   const Text(
-                    'Prepared for future medicine database matching.',
+                    'Normalized OCR lines for searching.',
                     style: TextStyle(fontSize: 12, color: Colors.grey),
                   ),
 
