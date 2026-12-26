@@ -8,6 +8,7 @@ import '../../app/theme/app_colors.dart';
 import 'services/image_service.dart';
 import 'services/ocr_service.dart';
 import 'services/mlkit_ocr_service.dart';
+import 'services/text_normalizer.dart';
 
 /// Camera, Gallery and OCR Medicine Scanner
 class CameraScanScreen extends StatefulWidget {
@@ -23,6 +24,9 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
   final ImageService _imageService = ImageService();
 
   final OcrService _ocrService = MlKitOcrService();
+
+  // NEW: Text normalization service.
+  final TextNormalizer _textNormalizer = const TextNormalizer();
 
   XFile? _selectedImage;
 
@@ -91,12 +95,12 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
     });
 
     try {
-      // Send the image to our OCR service.
+      // STEP 1: Extract text using the OCR service.
       final result = await _ocrService.recognizeText(image.path);
 
       if (!mounted) return;
 
-      // Handle images with no readable text.
+      // STEP 2: Handle images with no readable text.
       if (result.isEmpty) {
         _showActionSnackbar(
           'No readable text found. Please try a clearer image.',
@@ -105,7 +109,15 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
         return;
       }
 
-      // Display the OCR result.
+      // ================= NEW: TEXT NORMALIZATION =================
+
+      // STEP 3: Clean and normalize complete OCR text.
+      final normalizedText = _textNormalizer.normalizeText(result.rawText);
+
+      // STEP 4: Generate unique search terms from OCR lines.
+      final searchTerms = _textNormalizer.buildSearchTerms(result.lines);
+
+      // STEP 5: Display raw and normalized OCR results.
       await showDialog<void>(
         context: context,
         builder: (dialogContext) {
@@ -134,24 +146,31 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // OCR processing time.
+                  // ================= OCR INFORMATION =================
                   Text(
-                    'Processing time: '
+                    'OCR processing time: '
                     '${result.processingTimeMs} ms',
                     style: const TextStyle(fontSize: 13, color: Colors.grey),
                   ),
 
                   const SizedBox(height: 8),
 
-                  // Number of recognized lines.
                   Text(
                     'Recognized lines: ${result.lines.length}',
                     style: const TextStyle(fontSize: 13, color: Colors.grey),
                   ),
 
+                  const SizedBox(height: 8),
+
+                  // NEW: Display unique search term count.
+                  Text(
+                    'Unique search terms: ${searchTerms.length}',
+                    style: const TextStyle(fontSize: 13, color: Colors.grey),
+                  ),
+
                   const SizedBox(height: 16),
 
-                  // Medical safety notice.
+                  // ================= MEDICAL SAFETY NOTICE =================
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(12),
@@ -160,8 +179,9 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: const Text(
-                      'Raw OCR output — not a confirmed '
-                      'medicine identity.',
+                      'Raw and normalized OCR text may contain '
+                      'recognition errors. Medicine identity '
+                      'and strength are not confirmed.',
                       style: TextStyle(color: Color(0xFF92400E), fontSize: 12),
                     ),
                   ),
@@ -172,27 +192,160 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
 
                   const SizedBox(height: 8),
 
-                  // Display complete extracted text.
+                  // ================= RAW OCR TEXT =================
+                  const Row(
+                    children: [
+                      Icon(
+                        Icons.text_snippet_outlined,
+                        color: Colors.blue,
+                        size: 20,
+                      ),
+
+                      SizedBox(width: 8),
+
+                      Text(
+                        'Raw OCR Text',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 10),
+
                   SelectableText(
                     result.rawText,
                     style: const TextStyle(fontSize: 15, height: 1.6),
                   ),
+
+                  const SizedBox(height: 16),
+
+                  const Divider(),
+
+                  const SizedBox(height: 8),
+
+                  // ================= NORMALIZED TEXT =================
+                  const Row(
+                    children: [
+                      Icon(
+                        Icons.auto_fix_high_rounded,
+                        color: Colors.green,
+                        size: 20,
+                      ),
+
+                      SizedBox(width: 8),
+
+                      Text(
+                        'Normalized Text',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 10),
+
+                  SelectableText(
+                    normalizedText.isEmpty
+                        ? 'No normalized text available.'
+                        : normalizedText,
+                    style: const TextStyle(fontSize: 15, height: 1.6),
+                  ),
+
+                  const SizedBox(height: 16),
+
+                  const Divider(),
+
+                  const SizedBox(height: 8),
+
+                  // ================= UNIQUE SEARCH TERMS =================
+                  const Row(
+                    children: [
+                      Icon(
+                        Icons.search_rounded,
+                        color: Colors.deepPurple,
+                        size: 20,
+                      ),
+
+                      SizedBox(width: 8),
+
+                      Expanded(
+                        child: Text(
+                          'Unique Search Terms',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 10),
+
+                  const Text(
+                    'Prepared for future medicine database matching.',
+                    style: TextStyle(fontSize: 12, color: Colors.grey),
+                  ),
+
+                  const SizedBox(height: 12),
+
+                  // Display generated search terms.
+                  if (searchTerms.isEmpty)
+                    const Text(
+                      'No search terms available.',
+                      style: TextStyle(fontSize: 14),
+                    )
+                  else
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: searchTerms.map((term) {
+                        return Chip(
+                          label: Text(
+                            term,
+                            style: const TextStyle(fontSize: 12),
+                          ),
+                        );
+                      }).toList(),
+                    ),
                 ],
               ),
             ),
 
             actions: [
-              // Copy OCR text.
+              // Copy original OCR text.
               TextButton.icon(
                 onPressed: () async {
                   await Clipboard.setData(ClipboardData(text: result.rawText));
 
                   if (!mounted) return;
 
-                  _showActionSnackbar('Extracted text copied.');
+                  _showActionSnackbar('Raw OCR text copied.');
                 },
                 icon: const Icon(Icons.copy_rounded, size: 18),
-                label: const Text('Copy'),
+                label: const Text('Copy Raw'),
+              ),
+
+              // NEW: Copy normalized OCR text.
+              TextButton.icon(
+                onPressed: normalizedText.isEmpty
+                    ? null
+                    : () async {
+                        await Clipboard.setData(
+                          ClipboardData(text: normalizedText),
+                        );
+
+                        if (!mounted) return;
+
+                        _showActionSnackbar('Normalized text copied.');
+                      },
+                icon: const Icon(Icons.copy_all_rounded, size: 18),
+                label: const Text('Copy Clean'),
               ),
 
               // Close result dialog.
@@ -348,9 +501,13 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 _buildLanguagePill('EN', isEnglish: true),
+
                 const SizedBox(width: 12),
+
                 _buildLanguagePill('اردو'),
+
                 const SizedBox(width: 12),
+
                 _buildLanguagePill('پښتو'),
               ],
             ),
