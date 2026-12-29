@@ -1,0 +1,23 @@
+{
+    "total_images": 7,
+    "known_images": 4,
+    "correct_identifications": 4,
+    "total_characters": 670,
+    "character_errors": 182,
+    "total_words": 106,
+    "word_errors": 38,
+    "overall_cer_percent": 27.164179104477608,
+    "overall_wer_percent": 35.84905660377358,
+    "top1_accuracy_percent": 100.0,
+    "true_positive": 4,
+    "true_negative": 2,
+    "false_positive": 1,
+    "false_negative": 0,
+    "catalog_detection_accuracy_percent": 85.71428571428571,
+    "precision_percent": 80.0,
+    "recall_percent": 100.0,
+    "specificity_percent": 66.66666666666666,
+    "f1_score_percent": 88.88888888888889,
+    "average_ocr_time_ms": 10206.42857142857,
+    "average_ocr_time_seconds": 10.206428571428571
+}

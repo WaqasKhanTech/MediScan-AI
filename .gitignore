@@ -1,10 +1,16 @@
+# ============================================================
+# MediScan AI - Intelligent Medicine Safety and Analysis System
+# ============================================================
 
-# Miscellaneous
+# ================= MISCELLANEOUS =================
+
 *.class
 *.log
-*.pyc
 *.swp
+*.swo
 .DS_Store
+Thumbs.db
+desktop.ini
 .atom/
 .build/
 .buildlog/
@@ -13,18 +19,20 @@
 .swiftpm/
 migrate_working_dir/
 
-# IntelliJ related
+# ================= INTELLIJ / ANDROID STUDIO =================
+
 *.iml
 *.ipr
 *.iws
 .idea/
 
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
+# ================= VISUAL STUDIO CODE =================
+
+# Keep shared VS Code configurations available for version control.
 #.vscode/
 
-# Flutter/Dart/Pub related
+# ================= FLUTTER / DART / PUB =================
+
 **/doc/api/
 **/ios/Flutter/.last_build_id
 .dart_tool/
@@ -34,18 +42,69 @@ migrate_working_dir/
 /build/
 /coverage/
 
-# Symbolication related
+# ================= SYMBOLICATION =================
+
 app.*.symbols
 
-# Obfuscation related
+# ================= OBFUSCATION =================
+
 app.*.map.json
 
-# Android Studio will place build artifacts here
+# ================= ANDROID BUILD ARTIFACTS =================
+
 /android/app/debug
 /android/app/profile
 /android/app/release
 
-# Python development environment
+# ================= ANDROID SECURITY =================
+
+/android/key.properties
+/android/local.properties
+*.keystore
+*.jks
+
+# ================= PYTHON ENVIRONMENT =================
+
 .venv/
+venv/
 __pycache__/
+*.py[cod]
+*$py.class
+
+# ================= PYTHON TESTING =================
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ================= ENVIRONMENT AND SECRETS =================
+
 .env
+.env.*
+!.env.example
+*.pem
+*.p12
+serviceAccountKey.json
+firebase-adminsdk*.json
+*-firebase-adminsdk-*.json
+
+# ================= OCR EVALUATION BACKUPS =================
+
+/evaluation/ocr/reports/batch_backups/
+/evaluation/ocr/results.before-trim.csv
+/evaluation/ocr/ground_truth.before-trim.csv
+
+# ================= OCR TEMPORARY FILES =================
+
+/evaluation/ocr/*.tmp
+/evaluation/ocr/*.bak
+/evaluation/ocr/scripts/*.tmp
+/evaluation/ocr/reports/*.tmp
+
+# ================= JUPYTER NOTEBOOKS =================
+
+.ipynb_checkpoints/
+
+# ================= END =================
