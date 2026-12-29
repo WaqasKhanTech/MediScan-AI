@@ -1,0 +1,109 @@
+﻿image_id,image_path,ground_truth_text,expected_medicine_id,catalog_present,image_condition,source_group,category,reference_scope,raw_ocr_text,recognized_lines,ocr_processing_time_ms,matching_time_us,match_status,predicted_medicine_id,predicted_medicine_name,matched_field,name_similarity_percent,exact_match_count,candidate_count,score_margin_percentage_points,candidate_ids,any_candidate,unique_exact,empty_ocr,cer_pct,wer_pct
+validation_demo-03_clear,images/validation/known/validation_demo-03_clear.png,"DEMO MEDICINE 03
+DEMO GENERIC 03",demo-03,true,clear,demo-03,known,visible_text,"DEMO MEDICINE 03
+DEMO GENERIC 03",2,6843,357526,uniqueExact,demo-03,Demo Medicine 03,brand,100.0,1,1,,demo-03,True,True,False,0.0,0.0
+validation_demo-03_blurry,images/validation/known/validation_demo-03_blurry.png,"DEMO MEDICINE 03
+DEMO GENERIC 03",demo-03,true,blurry,demo-03,known,visible_text,"DEMO MEDICINE 03
+DEMO GENERIC 03",2,2377,212122,uniqueExact,demo-03,Demo Medicine 03,brand,100.0,1,1,,demo-03,True,True,False,0.0,0.0
+validation_demo-03_angled,images/validation/known/validation_demo-03_angled.png,"DEMO MEDICINE 03
+DEMO GENERIC 03",demo-03,true,angled,demo-03,known,visible_text,"DEMO MEDICINE 03
+DEMO GENERIC 03",2,2244,89536,uniqueExact,demo-03,Demo Medicine 03,brand,100.0,1,1,,demo-03,True,True,False,0.0,0.0
+validation_demo-05_clear,images/validation/known/validation_demo-05_clear.png,"DEMO MEDICINE 05
+DEMO GENERIC 05",demo-05,true,clear,demo-05,known,visible_text,"DEMO MEDICINE 05
+DEMO GENERIC 05",2,969,54159,uniqueExact,demo-05,Demo Medicine 05,brand,100.0,1,1,,demo-05,True,True,False,0.0,0.0
+validation_demo-05_low_light,images/validation/known/validation_demo-05_low_light.png,"DEMO MEDICINE 05
+DEMO GENERIC 05",demo-05,true,low_light,demo-05,known,visible_text,"DEMO MEDICINE 05
+DEMO GENERIC 05",2,675,21981,uniqueExact,demo-05,Demo Medicine 05,brand,100.0,1,1,,demo-05,True,True,False,0.0,0.0
+validation_demo-05_partial,images/validation/known/validation_demo-05_partial.png,"DEMO MEDICINE 05
+DEMO GENERIC 05",demo-05,true,partial,demo-05,known,full_label_recovery,"D D MO MEDICINE 05
+DEMO GENERIC 05",2,934,35587,uniqueExact,demo-05,Demo Medicine 05,generic,100.0,1,1,,demo-05,True,True,False,9.38,50.0
+validation_demo-07_clear,images/validation/known/validation_demo-07_clear.png,"DEMO MEDICINE 07
+DEMO GENERIC 07",demo-07,true,clear,demo-07,known,visible_text,"DEMO MEDICINE 07
+DEMO GENERIC 07",2,718,43260,uniqueExact,demo-07,Demo Medicine 07,brand,100.0,1,1,,demo-07,True,True,False,0.0,0.0
+validation_demo-07_blurry,images/validation/known/validation_demo-07_blurry.png,"DEMO MEDICINE 07
+DEMO GENERIC 07",demo-07,true,blurry,demo-07,known,visible_text,"DEMO MEDICINE 07
+DEMO GENERIC 07",2,887,24361,uniqueExact,demo-07,Demo Medicine 07,brand,100.0,1,1,,demo-07,True,True,False,0.0,0.0
+validation_demo-07_angled,images/validation/known/validation_demo-07_angled.png,"DEMO MEDICINE 07
+DEMO GENERIC 07",demo-07,true,angled,demo-07,known,visible_text,"DEMO MEDICINE 07
+DEMO GENERIC 07",2,698,25167,uniqueExact,demo-07,Demo Medicine 07,brand,100.0,1,1,,demo-07,True,True,False,0.0,0.0
+validation_demo-09_clear,images/validation/known/validation_demo-09_clear.png,"DEMO MEDICINE 09
+DEMO GENERIC 09",demo-09,true,clear,demo-09,known,visible_text,"DEMO MEDICINE 09
+DEMO GENERIC 09",2,585,23440,uniqueExact,demo-09,Demo Medicine 09,brand,100.0,1,1,,demo-09,True,True,False,0.0,0.0
+validation_demo-09_low_light,images/validation/known/validation_demo-09_low_light.png,"DEMO MEDICINE 09
+DEMO GENERIC 09",demo-09,true,low_light,demo-09,known,visible_text,"DEMO MEDICINE 09
+DEMO GENERIC 09",2,572,22170,uniqueExact,demo-09,Demo Medicine 09,brand,100.0,1,1,,demo-09,True,True,False,0.0,0.0
+validation_demo-09_partial,images/validation/known/validation_demo-09_partial.png,"DEMO MEDICINE 09
+DEMO GENERIC 09",demo-09,true,partial,demo-09,known,full_label_recovery,"D D MO MEDICINE 09
+DEMO GENERIC 09",2,794,24914,uniqueExact,demo-09,Demo Medicine 09,generic,100.0,1,1,,demo-09,True,True,False,9.38,50.0
+validation_absent-11_clear,images/validation/unknown/validation_absent-11_clear.png,"DEMO MEDICINE 11
+DEMO GENERIC 11",,false,clear,absent-11,numeric_conflict,visible_text,"DEMO MEDICINE 11
+DEMO GENERIC 11",2,791,33452,noMatch,,,,,0,0,,,False,False,False,0.0,0.0
+validation_absent-19_clear,images/validation/unknown/validation_absent-19_clear.png,"DEMO MEDICINE 19
+DEMO GENERIC 19",,false,clear,absent-19,numeric_conflict,visible_text,"DEMO MEDICINE 19
+DEMO GENERIC 19",2,1144,25296,noMatch,,,,,0,0,,,False,False,False,0.0,0.0
+validation_city-library_clear,images/validation/unknown/validation_city-library_clear.png,"CITY LIBRARY
+GENERAL INFORMATION",,false,clear,city-library,non_medicine,visible_text,"CITY LIBRARY
+GENERAL INFORMATION",2,2065,42044,noMatch,,,,,0,0,,,False,False,False,0.0,0.0
+validation_train-ticket_clear,images/validation/unknown/validation_train-ticket_clear.png,"TRAIN TICKET
+GENERAL INFORMATION",,false,clear,train-ticket,non_medicine,visible_text,"TRAIN TICKET
+GENERAL INFORMATION",2,1384,50095,noMatch,,,,,0,0,,,False,False,False,0.0,0.0
+real_val_01,images/validation/real/real_val_01.jpg,"HALEON
+Panadol
+Paracetamol
+Pain & Fever
+Gentle on the Stomach
+100 Tablets",,false,clear,panadol,real_packaging,front_latin,"Panadol
+100 Tablets
+Jsš
+HALEON
+Paracetamol
+Pain & Fever
+Gentle on the Stomach",7,1193,151653,noMatch,,,,,0,0,,,False,False,False,,
+real_val_02,images/validation/real/real_val_02.jpg,"gsk GlaxoSmithKline
+625
+625 mg
+Augmentin
+(Co-amoxiclav)
+6 film coated tablets",,false,angled,augmentin,real_packaging,front_latin,"B. M. E. Rs.
+gsk/ClaxoSmithKline
+Augmentin
+(Co-amoxiclav)
+625 mg
+6 film coated tablets",6,1236,46973,noMatch,,,,,0,0,,,False,False,False,,
+real_val_03,images/validation/real/real_val_03.jpg,"DISPRIN
+(ASPIRIN)",,false,angled_blister,disprin,real_packaging,single_repeat_latin,"DISPRI
+nsPIRIN)
+eRIN
+(ASPRIN
+AIN)
+OISPRIN
+RIN)
+ASFRIN)
+DISPRIN
+As
+3ApAIN)
+oISPRIH
+SISPRIN
+ISERI
+SISPRIM
+INsSRIN)(ASH)
+DISPl
+SPRIN
+ASIRIN) PIRIN)
+DISPRIN
+RIN)
+oISPRIN
+DISPRIN",23,5462,35448,noMatch,,,,,0,0,,,False,False,False,,
+real_val_04,images/validation/real/real_val_04.jpg,"BRUFEN
+(Ibuprofen)
+400mg
+Relieves pain
+Reduces fever
+Treats inflammation
+25 X 10 TABLETS",,false,low_light,brufen,real_packaging,front_latin,"25 X10 TABLETS
+BRUFEN
+(lbuprofen)
+-Relieves pain
+• Reduces fever
+-Treats inflammation
+400mg",7,1509,24675,noMatch,,,,,0,0,,,False,False,False,,
