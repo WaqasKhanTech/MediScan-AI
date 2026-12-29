@@ -1,0 +1,613 @@
+﻿case_id,category,input_text,expected_id,threshold_pct,status,leading_id,candidates
+C001,exact,demo medicine 03,demo-03,70,uniqueExact,demo-03,demo-03
+C002,exact,demo medicine 05,demo-05,70,uniqueExact,demo-05,demo-05
+C003,exact,demo medicine 07,demo-07,70,uniqueExact,demo-07,demo-07
+C004,exact,demo medicine 09,demo-09,70,uniqueExact,demo-09,demo-09
+C005,exact,demo generic 03,demo-03,70,uniqueExact,demo-03,demo-03
+C006,exact,demo generic 05,demo-05,70,uniqueExact,demo-05,demo-05
+C007,exact,demo generic 07,demo-07,70,uniqueExact,demo-07,demo-07
+C008,exact,demo generic 09,demo-09,70,uniqueExact,demo-09,demo-09
+C009,exact,"demo medicine 03
+demo generic 03",demo-03,70,uniqueExact,demo-03,demo-03
+C010,exact,"demo medicine 05
+demo generic 05",demo-05,70,uniqueExact,demo-05,demo-05
+C011,substitution_1,demo nedicine 03,demo-03,70,fuzzySuggestion,demo-03,demo-03
+C012,substitution_1,demo m3dicine 05,demo-05,70,fuzzySuggestion,demo-05,demo-05
+C013,substitution_1,demo med1cine 07,demo-07,70,fuzzySuggestion,demo-07,demo-07
+C014,substitution_1,demo medioine 09,demo-09,70,fuzzySuggestion,demo-09,demo-09
+C015,substitution_1,demo genetic 03,demo-03,70,fuzzySuggestion,demo-03,demo-03
+C016,substitution_1,demo gener1c 05,demo-05,70,fuzzySuggestion,demo-05,demo-05
+C017,substitution_1,demo generio 07,demo-07,70,fuzzySuggestion,demo-07,demo-07
+C018,substitution_1,demo qeneric 09,demo-09,70,fuzzySuggestion,demo-09,demo-09
+C019,substitution_1,demo med1cine 03,demo-03,70,fuzzySuggestion,demo-03,demo-03
+C020,substitution_1,demo medioine 05,demo-05,70,fuzzySuggestion,demo-05,demo-05
+C021,substitution_1,demo medic1ne 07,demo-07,70,fuzzySuggestion,demo-07,demo-07
+C022,substitution_1,demo medicime 09,demo-09,70,fuzzySuggestion,demo-09,demo-09
+C023,substitution_1,demo generio 03,demo-03,70,fuzzySuggestion,demo-03,demo-03
+C024,substitution_1,demo qeneric 05,demo-05,70,fuzzySuggestion,demo-05,demo-05
+C025,substitution_1,demo g3neric 07,demo-07,70,fuzzySuggestion,demo-07,demo-07
+C026,substitution_2,demo n3dicine 03,demo-03,70,fuzzySuggestion,demo-03,demo-03
+C027,substitution_2,demo m3d1cine 05,demo-05,70,fuzzySuggestion,demo-05,demo-05
+C028,substitution_2,demo med1oine 07,demo-07,70,fuzzySuggestion,demo-07,demo-07
+C029,substitution_2,demo medio1ne 09,demo-09,70,fuzzySuggestion,demo-09,demo-09
+C030,substitution_2,demo genet1c 03,demo-03,70,fuzzySuggestion,demo-03,demo-03
+C031,substitution_2,demo gener1o 05,demo-05,70,fuzzySuggestion,demo-05,demo-05
+C032,substitution_2,demo qenerio 07,demo-07,70,fuzzySuggestion,demo-07,demo-07
+C033,substitution_2,demo q3neric 09,demo-09,70,fuzzySuggestion,demo-09,demo-09
+C034,substitution_2,demo med1oine 03,demo-03,70,fuzzySuggestion,demo-03,demo-03
+C035,substitution_2,demo medio1ne 05,demo-05,70,fuzzySuggestion,demo-05,demo-05
+C036,substitution_2,demo medic1me 07,demo-07,70,fuzzySuggestion,demo-07,demo-07
+C037,substitution_2,demo medicim3 09,demo-09,70,fuzzySuggestion,demo-09,demo-09
+C038,substitution_2,demo qenerio 03,demo-03,70,fuzzySuggestion,demo-03,demo-03
+C039,substitution_2,demo q3neric 05,demo-05,70,fuzzySuggestion,demo-05,demo-05
+C040,substitution_2,demo g3meric 07,demo-07,70,fuzzySuggestion,demo-07,demo-07
+C041,substitution_3,demo n3d1cine 03,demo-03,70,fuzzySuggestion,demo-03,demo-03
+C042,substitution_3,demo m3d1oine 05,demo-05,70,fuzzySuggestion,demo-05,demo-05
+C043,substitution_3,demo med1o1ne 07,demo-07,70,fuzzySuggestion,demo-07,demo-07
+C044,substitution_3,demo medio1me 09,demo-09,70,fuzzySuggestion,demo-09,demo-09
+C045,substitution_3,demo genet1o 03,demo-03,70,fuzzySuggestion,demo-03,demo-03
+C046,substitution_3,demo qener1o 05,demo-05,70,fuzzySuggestion,demo-05,demo-05
+C047,substitution_3,demo q3nerio 07,demo-07,70,fuzzySuggestion,demo-07,demo-07
+C048,substitution_3,demo q3meric 09,demo-09,70,fuzzySuggestion,demo-09,demo-09
+C049,substitution_3,demo med1o1ne 03,demo-03,70,fuzzySuggestion,demo-03,demo-03
+C050,substitution_3,demo medio1me 05,demo-05,70,fuzzySuggestion,demo-05,demo-05
+C051,deletion,demo mdicine 03,demo-03,70,fuzzySuggestion,demo-03,demo-03
+C052,insertion,demo meedicine 03,demo-03,70,fuzzySuggestion,demo-03,demo-03
+C053,deletion,demo meicine 05,demo-05,70,fuzzySuggestion,demo-05,demo-05
+C054,insertion,demo meddicine 05,demo-05,70,fuzzySuggestion,demo-05,demo-05
+C055,deletion,demo medcine 07,demo-07,70,fuzzySuggestion,demo-07,demo-07
+C056,insertion,demo mediicine 07,demo-07,70,fuzzySuggestion,demo-07,demo-07
+C057,deletion,demo mediine 09,demo-09,70,fuzzySuggestion,demo-09,demo-09
+C058,insertion,demo mediccine 09,demo-09,70,fuzzySuggestion,demo-09,demo-09
+C059,deletion,demo gneric 03,demo-03,70,fuzzySuggestion,demo-03,demo-03
+C060,insertion,demo geeneric 03,demo-03,70,fuzzySuggestion,demo-03,demo-03
+C061,deletion,demo geeric 05,demo-05,70,fuzzySuggestion,demo-05,demo-05
+C062,insertion,demo genneric 05,demo-05,70,fuzzySuggestion,demo-05,demo-05
+C063,deletion,demo genric 07,demo-07,70,fuzzySuggestion,demo-07,demo-07
+C064,insertion,demo geneeric 07,demo-07,70,fuzzySuggestion,demo-07,demo-07
+C065,deletion,demo geneic 09,demo-09,70,fuzzySuggestion,demo-09,demo-09
+C066,insertion,demo generric 09,demo-09,70,fuzzySuggestion,demo-09,demo-09
+C067,deletion,demo meicine 03,demo-03,70,fuzzySuggestion,demo-03,demo-03
+C068,insertion,demo meddicine 03,demo-03,70,fuzzySuggestion,demo-03,demo-03
+C069,deletion,demo medcine 05,demo-05,70,fuzzySuggestion,demo-05,demo-05
+C070,insertion,demo mediicine 05,demo-05,70,fuzzySuggestion,demo-05,demo-05
+C071,identifier_conflict,demo medicine 11,,70,noMatch,,
+C072,identifier_conflict,demo medicine 12,,70,noMatch,,
+C073,identifier_conflict,demo medicine 13,,70,noMatch,,
+C074,identifier_conflict,demo medicine 14,,70,noMatch,,
+C075,identifier_conflict,demo medicine 15,,70,noMatch,,
+C076,identifier_conflict,demo medicine 16,,70,noMatch,,
+C077,identifier_conflict,demo medicine 17,,70,noMatch,,
+C078,identifier_conflict,demo medicine 18,,70,noMatch,,
+C079,identifier_conflict,demo medicine 19,,70,noMatch,,
+C080,identifier_conflict,demo medicine 99,,70,noMatch,,
+C081,similar_negative,demo medical 03,,70,fuzzySuggestion,demo-03,demo-03
+C082,similar_negative,demo machine 05,,70,fuzzySuggestion,demo-05,demo-05
+C083,similar_negative,demo medics 07,,70,fuzzySuggestion,demo-07,demo-07
+C084,similar_negative,demo medicals 09,,70,fuzzySuggestion,demo-09,demo-09
+C085,similar_negative,demo medicate 03,,70,fuzzySuggestion,demo-03,demo-03
+C086,similar_negative,demo genetic 05,,70,fuzzySuggestion,demo-05,demo-05
+C087,similar_negative,demo genesis 07,,70,fuzzySuggestion,demo-07,demo-07
+C088,similar_negative,demo general 09,,70,fuzzySuggestion,demo-09,demo-09
+C089,similar_negative,demo media 05,,70,fuzzySuggestion,demo-05,demo-05
+C090,similar_negative,demo generator 03,,70,fuzzySuggestion,demo-03,demo-03
+C091,unrelated,city library,,70,noMatch,,
+C092,unrelated,train ticket,,70,noMatch,,
+C093,unrelated,blue umbrella,,70,noMatch,,
+C094,unrelated,coffee shop,,70,noMatch,,
+C095,unrelated,school bag,,70,noMatch,,
+C096,unrelated,sports centre,,70,noMatch,,
+C097,unrelated,book store,,70,noMatch,,
+C098,unrelated,paper clip,,70,noMatch,,
+C099,unrelated,morning bus,,70,noMatch,,
+C100,unrelated,phone charger,,70,noMatch,,
+C001,exact,demo medicine 03,demo-03,75,uniqueExact,demo-03,demo-03
+C002,exact,demo medicine 05,demo-05,75,uniqueExact,demo-05,demo-05
+C003,exact,demo medicine 07,demo-07,75,uniqueExact,demo-07,demo-07
+C004,exact,demo medicine 09,demo-09,75,uniqueExact,demo-09,demo-09
+C005,exact,demo generic 03,demo-03,75,uniqueExact,demo-03,demo-03
+C006,exact,demo generic 05,demo-05,75,uniqueExact,demo-05,demo-05
+C007,exact,demo generic 07,demo-07,75,uniqueExact,demo-07,demo-07
+C008,exact,demo generic 09,demo-09,75,uniqueExact,demo-09,demo-09
+C009,exact,"demo medicine 03
+demo generic 03",demo-03,75,uniqueExact,demo-03,demo-03
+C010,exact,"demo medicine 05
+demo generic 05",demo-05,75,uniqueExact,demo-05,demo-05
+C011,substitution_1,demo nedicine 03,demo-03,75,fuzzySuggestion,demo-03,demo-03
+C012,substitution_1,demo m3dicine 05,demo-05,75,fuzzySuggestion,demo-05,demo-05
+C013,substitution_1,demo med1cine 07,demo-07,75,fuzzySuggestion,demo-07,demo-07
+C014,substitution_1,demo medioine 09,demo-09,75,fuzzySuggestion,demo-09,demo-09
+C015,substitution_1,demo genetic 03,demo-03,75,fuzzySuggestion,demo-03,demo-03
+C016,substitution_1,demo gener1c 05,demo-05,75,fuzzySuggestion,demo-05,demo-05
+C017,substitution_1,demo generio 07,demo-07,75,fuzzySuggestion,demo-07,demo-07
+C018,substitution_1,demo qeneric 09,demo-09,75,fuzzySuggestion,demo-09,demo-09
+C019,substitution_1,demo med1cine 03,demo-03,75,fuzzySuggestion,demo-03,demo-03
+C020,substitution_1,demo medioine 05,demo-05,75,fuzzySuggestion,demo-05,demo-05
+C021,substitution_1,demo medic1ne 07,demo-07,75,fuzzySuggestion,demo-07,demo-07
+C022,substitution_1,demo medicime 09,demo-09,75,fuzzySuggestion,demo-09,demo-09
+C023,substitution_1,demo generio 03,demo-03,75,fuzzySuggestion,demo-03,demo-03
+C024,substitution_1,demo qeneric 05,demo-05,75,fuzzySuggestion,demo-05,demo-05
+C025,substitution_1,demo g3neric 07,demo-07,75,fuzzySuggestion,demo-07,demo-07
+C026,substitution_2,demo n3dicine 03,demo-03,75,fuzzySuggestion,demo-03,demo-03
+C027,substitution_2,demo m3d1cine 05,demo-05,75,fuzzySuggestion,demo-05,demo-05
+C028,substitution_2,demo med1oine 07,demo-07,75,fuzzySuggestion,demo-07,demo-07
+C029,substitution_2,demo medio1ne 09,demo-09,75,fuzzySuggestion,demo-09,demo-09
+C030,substitution_2,demo genet1c 03,demo-03,75,fuzzySuggestion,demo-03,demo-03
+C031,substitution_2,demo gener1o 05,demo-05,75,fuzzySuggestion,demo-05,demo-05
+C032,substitution_2,demo qenerio 07,demo-07,75,fuzzySuggestion,demo-07,demo-07
+C033,substitution_2,demo q3neric 09,demo-09,75,fuzzySuggestion,demo-09,demo-09
+C034,substitution_2,demo med1oine 03,demo-03,75,fuzzySuggestion,demo-03,demo-03
+C035,substitution_2,demo medio1ne 05,demo-05,75,fuzzySuggestion,demo-05,demo-05
+C036,substitution_2,demo medic1me 07,demo-07,75,fuzzySuggestion,demo-07,demo-07
+C037,substitution_2,demo medicim3 09,demo-09,75,fuzzySuggestion,demo-09,demo-09
+C038,substitution_2,demo qenerio 03,demo-03,75,fuzzySuggestion,demo-03,demo-03
+C039,substitution_2,demo q3neric 05,demo-05,75,fuzzySuggestion,demo-05,demo-05
+C040,substitution_2,demo g3meric 07,demo-07,75,fuzzySuggestion,demo-07,demo-07
+C041,substitution_3,demo n3d1cine 03,demo-03,75,fuzzySuggestion,demo-03,demo-03
+C042,substitution_3,demo m3d1oine 05,demo-05,75,fuzzySuggestion,demo-05,demo-05
+C043,substitution_3,demo med1o1ne 07,demo-07,75,fuzzySuggestion,demo-07,demo-07
+C044,substitution_3,demo medio1me 09,demo-09,75,fuzzySuggestion,demo-09,demo-09
+C045,substitution_3,demo genet1o 03,demo-03,75,fuzzySuggestion,demo-03,demo-03
+C046,substitution_3,demo qener1o 05,demo-05,75,fuzzySuggestion,demo-05,demo-05
+C047,substitution_3,demo q3nerio 07,demo-07,75,fuzzySuggestion,demo-07,demo-07
+C048,substitution_3,demo q3meric 09,demo-09,75,fuzzySuggestion,demo-09,demo-09
+C049,substitution_3,demo med1o1ne 03,demo-03,75,fuzzySuggestion,demo-03,demo-03
+C050,substitution_3,demo medio1me 05,demo-05,75,fuzzySuggestion,demo-05,demo-05
+C051,deletion,demo mdicine 03,demo-03,75,fuzzySuggestion,demo-03,demo-03
+C052,insertion,demo meedicine 03,demo-03,75,fuzzySuggestion,demo-03,demo-03
+C053,deletion,demo meicine 05,demo-05,75,fuzzySuggestion,demo-05,demo-05
+C054,insertion,demo meddicine 05,demo-05,75,fuzzySuggestion,demo-05,demo-05
+C055,deletion,demo medcine 07,demo-07,75,fuzzySuggestion,demo-07,demo-07
+C056,insertion,demo mediicine 07,demo-07,75,fuzzySuggestion,demo-07,demo-07
+C057,deletion,demo mediine 09,demo-09,75,fuzzySuggestion,demo-09,demo-09
+C058,insertion,demo mediccine 09,demo-09,75,fuzzySuggestion,demo-09,demo-09
+C059,deletion,demo gneric 03,demo-03,75,fuzzySuggestion,demo-03,demo-03
+C060,insertion,demo geeneric 03,demo-03,75,fuzzySuggestion,demo-03,demo-03
+C061,deletion,demo geeric 05,demo-05,75,fuzzySuggestion,demo-05,demo-05
+C062,insertion,demo genneric 05,demo-05,75,fuzzySuggestion,demo-05,demo-05
+C063,deletion,demo genric 07,demo-07,75,fuzzySuggestion,demo-07,demo-07
+C064,insertion,demo geneeric 07,demo-07,75,fuzzySuggestion,demo-07,demo-07
+C065,deletion,demo geneic 09,demo-09,75,fuzzySuggestion,demo-09,demo-09
+C066,insertion,demo generric 09,demo-09,75,fuzzySuggestion,demo-09,demo-09
+C067,deletion,demo meicine 03,demo-03,75,fuzzySuggestion,demo-03,demo-03
+C068,insertion,demo meddicine 03,demo-03,75,fuzzySuggestion,demo-03,demo-03
+C069,deletion,demo medcine 05,demo-05,75,fuzzySuggestion,demo-05,demo-05
+C070,insertion,demo mediicine 05,demo-05,75,fuzzySuggestion,demo-05,demo-05
+C071,identifier_conflict,demo medicine 11,,75,noMatch,,
+C072,identifier_conflict,demo medicine 12,,75,noMatch,,
+C073,identifier_conflict,demo medicine 13,,75,noMatch,,
+C074,identifier_conflict,demo medicine 14,,75,noMatch,,
+C075,identifier_conflict,demo medicine 15,,75,noMatch,,
+C076,identifier_conflict,demo medicine 16,,75,noMatch,,
+C077,identifier_conflict,demo medicine 17,,75,noMatch,,
+C078,identifier_conflict,demo medicine 18,,75,noMatch,,
+C079,identifier_conflict,demo medicine 19,,75,noMatch,,
+C080,identifier_conflict,demo medicine 99,,75,noMatch,,
+C081,similar_negative,demo medical 03,,75,fuzzySuggestion,demo-03,demo-03
+C082,similar_negative,demo machine 05,,75,fuzzySuggestion,demo-05,demo-05
+C083,similar_negative,demo medics 07,,75,fuzzySuggestion,demo-07,demo-07
+C084,similar_negative,demo medicals 09,,75,fuzzySuggestion,demo-09,demo-09
+C085,similar_negative,demo medicate 03,,75,fuzzySuggestion,demo-03,demo-03
+C086,similar_negative,demo genetic 05,,75,fuzzySuggestion,demo-05,demo-05
+C087,similar_negative,demo genesis 07,,75,fuzzySuggestion,demo-07,demo-07
+C088,similar_negative,demo general 09,,75,fuzzySuggestion,demo-09,demo-09
+C089,similar_negative,demo media 05,,75,fuzzySuggestion,demo-05,demo-05
+C090,similar_negative,demo generator 03,,75,fuzzySuggestion,demo-03,demo-03
+C091,unrelated,city library,,75,noMatch,,
+C092,unrelated,train ticket,,75,noMatch,,
+C093,unrelated,blue umbrella,,75,noMatch,,
+C094,unrelated,coffee shop,,75,noMatch,,
+C095,unrelated,school bag,,75,noMatch,,
+C096,unrelated,sports centre,,75,noMatch,,
+C097,unrelated,book store,,75,noMatch,,
+C098,unrelated,paper clip,,75,noMatch,,
+C099,unrelated,morning bus,,75,noMatch,,
+C100,unrelated,phone charger,,75,noMatch,,
+C001,exact,demo medicine 03,demo-03,80,uniqueExact,demo-03,demo-03
+C002,exact,demo medicine 05,demo-05,80,uniqueExact,demo-05,demo-05
+C003,exact,demo medicine 07,demo-07,80,uniqueExact,demo-07,demo-07
+C004,exact,demo medicine 09,demo-09,80,uniqueExact,demo-09,demo-09
+C005,exact,demo generic 03,demo-03,80,uniqueExact,demo-03,demo-03
+C006,exact,demo generic 05,demo-05,80,uniqueExact,demo-05,demo-05
+C007,exact,demo generic 07,demo-07,80,uniqueExact,demo-07,demo-07
+C008,exact,demo generic 09,demo-09,80,uniqueExact,demo-09,demo-09
+C009,exact,"demo medicine 03
+demo generic 03",demo-03,80,uniqueExact,demo-03,demo-03
+C010,exact,"demo medicine 05
+demo generic 05",demo-05,80,uniqueExact,demo-05,demo-05
+C011,substitution_1,demo nedicine 03,demo-03,80,fuzzySuggestion,demo-03,demo-03
+C012,substitution_1,demo m3dicine 05,demo-05,80,fuzzySuggestion,demo-05,demo-05
+C013,substitution_1,demo med1cine 07,demo-07,80,fuzzySuggestion,demo-07,demo-07
+C014,substitution_1,demo medioine 09,demo-09,80,fuzzySuggestion,demo-09,demo-09
+C015,substitution_1,demo genetic 03,demo-03,80,fuzzySuggestion,demo-03,demo-03
+C016,substitution_1,demo gener1c 05,demo-05,80,fuzzySuggestion,demo-05,demo-05
+C017,substitution_1,demo generio 07,demo-07,80,fuzzySuggestion,demo-07,demo-07
+C018,substitution_1,demo qeneric 09,demo-09,80,fuzzySuggestion,demo-09,demo-09
+C019,substitution_1,demo med1cine 03,demo-03,80,fuzzySuggestion,demo-03,demo-03
+C020,substitution_1,demo medioine 05,demo-05,80,fuzzySuggestion,demo-05,demo-05
+C021,substitution_1,demo medic1ne 07,demo-07,80,fuzzySuggestion,demo-07,demo-07
+C022,substitution_1,demo medicime 09,demo-09,80,fuzzySuggestion,demo-09,demo-09
+C023,substitution_1,demo generio 03,demo-03,80,fuzzySuggestion,demo-03,demo-03
+C024,substitution_1,demo qeneric 05,demo-05,80,fuzzySuggestion,demo-05,demo-05
+C025,substitution_1,demo g3neric 07,demo-07,80,fuzzySuggestion,demo-07,demo-07
+C026,substitution_2,demo n3dicine 03,demo-03,80,fuzzySuggestion,demo-03,demo-03
+C027,substitution_2,demo m3d1cine 05,demo-05,80,fuzzySuggestion,demo-05,demo-05
+C028,substitution_2,demo med1oine 07,demo-07,80,fuzzySuggestion,demo-07,demo-07
+C029,substitution_2,demo medio1ne 09,demo-09,80,fuzzySuggestion,demo-09,demo-09
+C030,substitution_2,demo genet1c 03,demo-03,80,fuzzySuggestion,demo-03,demo-03
+C031,substitution_2,demo gener1o 05,demo-05,80,fuzzySuggestion,demo-05,demo-05
+C032,substitution_2,demo qenerio 07,demo-07,80,fuzzySuggestion,demo-07,demo-07
+C033,substitution_2,demo q3neric 09,demo-09,80,fuzzySuggestion,demo-09,demo-09
+C034,substitution_2,demo med1oine 03,demo-03,80,fuzzySuggestion,demo-03,demo-03
+C035,substitution_2,demo medio1ne 05,demo-05,80,fuzzySuggestion,demo-05,demo-05
+C036,substitution_2,demo medic1me 07,demo-07,80,fuzzySuggestion,demo-07,demo-07
+C037,substitution_2,demo medicim3 09,demo-09,80,fuzzySuggestion,demo-09,demo-09
+C038,substitution_2,demo qenerio 03,demo-03,80,fuzzySuggestion,demo-03,demo-03
+C039,substitution_2,demo q3neric 05,demo-05,80,fuzzySuggestion,demo-05,demo-05
+C040,substitution_2,demo g3meric 07,demo-07,80,fuzzySuggestion,demo-07,demo-07
+C041,substitution_3,demo n3d1cine 03,demo-03,80,fuzzySuggestion,demo-03,demo-03
+C042,substitution_3,demo m3d1oine 05,demo-05,80,fuzzySuggestion,demo-05,demo-05
+C043,substitution_3,demo med1o1ne 07,demo-07,80,fuzzySuggestion,demo-07,demo-07
+C044,substitution_3,demo medio1me 09,demo-09,80,fuzzySuggestion,demo-09,demo-09
+C045,substitution_3,demo genet1o 03,demo-03,80,fuzzySuggestion,demo-03,demo-03
+C046,substitution_3,demo qener1o 05,demo-05,80,fuzzySuggestion,demo-05,demo-05
+C047,substitution_3,demo q3nerio 07,demo-07,80,fuzzySuggestion,demo-07,demo-07
+C048,substitution_3,demo q3meric 09,demo-09,80,fuzzySuggestion,demo-09,demo-09
+C049,substitution_3,demo med1o1ne 03,demo-03,80,fuzzySuggestion,demo-03,demo-03
+C050,substitution_3,demo medio1me 05,demo-05,80,fuzzySuggestion,demo-05,demo-05
+C051,deletion,demo mdicine 03,demo-03,80,fuzzySuggestion,demo-03,demo-03
+C052,insertion,demo meedicine 03,demo-03,80,fuzzySuggestion,demo-03,demo-03
+C053,deletion,demo meicine 05,demo-05,80,fuzzySuggestion,demo-05,demo-05
+C054,insertion,demo meddicine 05,demo-05,80,fuzzySuggestion,demo-05,demo-05
+C055,deletion,demo medcine 07,demo-07,80,fuzzySuggestion,demo-07,demo-07
+C056,insertion,demo mediicine 07,demo-07,80,fuzzySuggestion,demo-07,demo-07
+C057,deletion,demo mediine 09,demo-09,80,fuzzySuggestion,demo-09,demo-09
+C058,insertion,demo mediccine 09,demo-09,80,fuzzySuggestion,demo-09,demo-09
+C059,deletion,demo gneric 03,demo-03,80,fuzzySuggestion,demo-03,demo-03
+C060,insertion,demo geeneric 03,demo-03,80,fuzzySuggestion,demo-03,demo-03
+C061,deletion,demo geeric 05,demo-05,80,fuzzySuggestion,demo-05,demo-05
+C062,insertion,demo genneric 05,demo-05,80,fuzzySuggestion,demo-05,demo-05
+C063,deletion,demo genric 07,demo-07,80,fuzzySuggestion,demo-07,demo-07
+C064,insertion,demo geneeric 07,demo-07,80,fuzzySuggestion,demo-07,demo-07
+C065,deletion,demo geneic 09,demo-09,80,fuzzySuggestion,demo-09,demo-09
+C066,insertion,demo generric 09,demo-09,80,fuzzySuggestion,demo-09,demo-09
+C067,deletion,demo meicine 03,demo-03,80,fuzzySuggestion,demo-03,demo-03
+C068,insertion,demo meddicine 03,demo-03,80,fuzzySuggestion,demo-03,demo-03
+C069,deletion,demo medcine 05,demo-05,80,fuzzySuggestion,demo-05,demo-05
+C070,insertion,demo mediicine 05,demo-05,80,fuzzySuggestion,demo-05,demo-05
+C071,identifier_conflict,demo medicine 11,,80,noMatch,,
+C072,identifier_conflict,demo medicine 12,,80,noMatch,,
+C073,identifier_conflict,demo medicine 13,,80,noMatch,,
+C074,identifier_conflict,demo medicine 14,,80,noMatch,,
+C075,identifier_conflict,demo medicine 15,,80,noMatch,,
+C076,identifier_conflict,demo medicine 16,,80,noMatch,,
+C077,identifier_conflict,demo medicine 17,,80,noMatch,,
+C078,identifier_conflict,demo medicine 18,,80,noMatch,,
+C079,identifier_conflict,demo medicine 19,,80,noMatch,,
+C080,identifier_conflict,demo medicine 99,,80,noMatch,,
+C081,similar_negative,demo medical 03,,80,fuzzySuggestion,demo-03,demo-03
+C082,similar_negative,demo machine 05,,80,noMatch,,
+C083,similar_negative,demo medics 07,,80,fuzzySuggestion,demo-07,demo-07
+C084,similar_negative,demo medicals 09,,80,fuzzySuggestion,demo-09,demo-09
+C085,similar_negative,demo medicate 03,,80,fuzzySuggestion,demo-03,demo-03
+C086,similar_negative,demo genetic 05,,80,fuzzySuggestion,demo-05,demo-05
+C087,similar_negative,demo genesis 07,,80,fuzzySuggestion,demo-07,demo-07
+C088,similar_negative,demo general 09,,80,fuzzySuggestion,demo-09,demo-09
+C089,similar_negative,demo media 05,,80,noMatch,,
+C090,similar_negative,demo generator 03,,80,noMatch,,
+C091,unrelated,city library,,80,noMatch,,
+C092,unrelated,train ticket,,80,noMatch,,
+C093,unrelated,blue umbrella,,80,noMatch,,
+C094,unrelated,coffee shop,,80,noMatch,,
+C095,unrelated,school bag,,80,noMatch,,
+C096,unrelated,sports centre,,80,noMatch,,
+C097,unrelated,book store,,80,noMatch,,
+C098,unrelated,paper clip,,80,noMatch,,
+C099,unrelated,morning bus,,80,noMatch,,
+C100,unrelated,phone charger,,80,noMatch,,
+C001,exact,demo medicine 03,demo-03,85,uniqueExact,demo-03,demo-03
+C002,exact,demo medicine 05,demo-05,85,uniqueExact,demo-05,demo-05
+C003,exact,demo medicine 07,demo-07,85,uniqueExact,demo-07,demo-07
+C004,exact,demo medicine 09,demo-09,85,uniqueExact,demo-09,demo-09
+C005,exact,demo generic 03,demo-03,85,uniqueExact,demo-03,demo-03
+C006,exact,demo generic 05,demo-05,85,uniqueExact,demo-05,demo-05
+C007,exact,demo generic 07,demo-07,85,uniqueExact,demo-07,demo-07
+C008,exact,demo generic 09,demo-09,85,uniqueExact,demo-09,demo-09
+C009,exact,"demo medicine 03
+demo generic 03",demo-03,85,uniqueExact,demo-03,demo-03
+C010,exact,"demo medicine 05
+demo generic 05",demo-05,85,uniqueExact,demo-05,demo-05
+C011,substitution_1,demo nedicine 03,demo-03,85,fuzzySuggestion,demo-03,demo-03
+C012,substitution_1,demo m3dicine 05,demo-05,85,fuzzySuggestion,demo-05,demo-05
+C013,substitution_1,demo med1cine 07,demo-07,85,fuzzySuggestion,demo-07,demo-07
+C014,substitution_1,demo medioine 09,demo-09,85,fuzzySuggestion,demo-09,demo-09
+C015,substitution_1,demo genetic 03,demo-03,85,fuzzySuggestion,demo-03,demo-03
+C016,substitution_1,demo gener1c 05,demo-05,85,fuzzySuggestion,demo-05,demo-05
+C017,substitution_1,demo generio 07,demo-07,85,fuzzySuggestion,demo-07,demo-07
+C018,substitution_1,demo qeneric 09,demo-09,85,fuzzySuggestion,demo-09,demo-09
+C019,substitution_1,demo med1cine 03,demo-03,85,fuzzySuggestion,demo-03,demo-03
+C020,substitution_1,demo medioine 05,demo-05,85,fuzzySuggestion,demo-05,demo-05
+C021,substitution_1,demo medic1ne 07,demo-07,85,fuzzySuggestion,demo-07,demo-07
+C022,substitution_1,demo medicime 09,demo-09,85,fuzzySuggestion,demo-09,demo-09
+C023,substitution_1,demo generio 03,demo-03,85,fuzzySuggestion,demo-03,demo-03
+C024,substitution_1,demo qeneric 05,demo-05,85,fuzzySuggestion,demo-05,demo-05
+C025,substitution_1,demo g3neric 07,demo-07,85,fuzzySuggestion,demo-07,demo-07
+C026,substitution_2,demo n3dicine 03,demo-03,85,fuzzySuggestion,demo-03,demo-03
+C027,substitution_2,demo m3d1cine 05,demo-05,85,fuzzySuggestion,demo-05,demo-05
+C028,substitution_2,demo med1oine 07,demo-07,85,fuzzySuggestion,demo-07,demo-07
+C029,substitution_2,demo medio1ne 09,demo-09,85,fuzzySuggestion,demo-09,demo-09
+C030,substitution_2,demo genet1c 03,demo-03,85,fuzzySuggestion,demo-03,demo-03
+C031,substitution_2,demo gener1o 05,demo-05,85,fuzzySuggestion,demo-05,demo-05
+C032,substitution_2,demo qenerio 07,demo-07,85,fuzzySuggestion,demo-07,demo-07
+C033,substitution_2,demo q3neric 09,demo-09,85,fuzzySuggestion,demo-09,demo-09
+C034,substitution_2,demo med1oine 03,demo-03,85,fuzzySuggestion,demo-03,demo-03
+C035,substitution_2,demo medio1ne 05,demo-05,85,fuzzySuggestion,demo-05,demo-05
+C036,substitution_2,demo medic1me 07,demo-07,85,fuzzySuggestion,demo-07,demo-07
+C037,substitution_2,demo medicim3 09,demo-09,85,fuzzySuggestion,demo-09,demo-09
+C038,substitution_2,demo qenerio 03,demo-03,85,fuzzySuggestion,demo-03,demo-03
+C039,substitution_2,demo q3neric 05,demo-05,85,fuzzySuggestion,demo-05,demo-05
+C040,substitution_2,demo g3meric 07,demo-07,85,fuzzySuggestion,demo-07,demo-07
+C041,substitution_3,demo n3d1cine 03,demo-03,85,noMatch,,
+C042,substitution_3,demo m3d1oine 05,demo-05,85,noMatch,,
+C043,substitution_3,demo med1o1ne 07,demo-07,85,noMatch,,
+C044,substitution_3,demo medio1me 09,demo-09,85,noMatch,,
+C045,substitution_3,demo genet1o 03,demo-03,85,noMatch,,
+C046,substitution_3,demo qener1o 05,demo-05,85,noMatch,,
+C047,substitution_3,demo q3nerio 07,demo-07,85,noMatch,,
+C048,substitution_3,demo q3meric 09,demo-09,85,noMatch,,
+C049,substitution_3,demo med1o1ne 03,demo-03,85,noMatch,,
+C050,substitution_3,demo medio1me 05,demo-05,85,noMatch,,
+C051,deletion,demo mdicine 03,demo-03,85,fuzzySuggestion,demo-03,demo-03
+C052,insertion,demo meedicine 03,demo-03,85,fuzzySuggestion,demo-03,demo-03
+C053,deletion,demo meicine 05,demo-05,85,fuzzySuggestion,demo-05,demo-05
+C054,insertion,demo meddicine 05,demo-05,85,fuzzySuggestion,demo-05,demo-05
+C055,deletion,demo medcine 07,demo-07,85,fuzzySuggestion,demo-07,demo-07
+C056,insertion,demo mediicine 07,demo-07,85,fuzzySuggestion,demo-07,demo-07
+C057,deletion,demo mediine 09,demo-09,85,fuzzySuggestion,demo-09,demo-09
+C058,insertion,demo mediccine 09,demo-09,85,fuzzySuggestion,demo-09,demo-09
+C059,deletion,demo gneric 03,demo-03,85,fuzzySuggestion,demo-03,demo-03
+C060,insertion,demo geeneric 03,demo-03,85,fuzzySuggestion,demo-03,demo-03
+C061,deletion,demo geeric 05,demo-05,85,fuzzySuggestion,demo-05,demo-05
+C062,insertion,demo genneric 05,demo-05,85,fuzzySuggestion,demo-05,demo-05
+C063,deletion,demo genric 07,demo-07,85,fuzzySuggestion,demo-07,demo-07
+C064,insertion,demo geneeric 07,demo-07,85,fuzzySuggestion,demo-07,demo-07
+C065,deletion,demo geneic 09,demo-09,85,fuzzySuggestion,demo-09,demo-09
+C066,insertion,demo generric 09,demo-09,85,fuzzySuggestion,demo-09,demo-09
+C067,deletion,demo meicine 03,demo-03,85,fuzzySuggestion,demo-03,demo-03
+C068,insertion,demo meddicine 03,demo-03,85,fuzzySuggestion,demo-03,demo-03
+C069,deletion,demo medcine 05,demo-05,85,fuzzySuggestion,demo-05,demo-05
+C070,insertion,demo mediicine 05,demo-05,85,fuzzySuggestion,demo-05,demo-05
+C071,identifier_conflict,demo medicine 11,,85,noMatch,,
+C072,identifier_conflict,demo medicine 12,,85,noMatch,,
+C073,identifier_conflict,demo medicine 13,,85,noMatch,,
+C074,identifier_conflict,demo medicine 14,,85,noMatch,,
+C075,identifier_conflict,demo medicine 15,,85,noMatch,,
+C076,identifier_conflict,demo medicine 16,,85,noMatch,,
+C077,identifier_conflict,demo medicine 17,,85,noMatch,,
+C078,identifier_conflict,demo medicine 18,,85,noMatch,,
+C079,identifier_conflict,demo medicine 19,,85,noMatch,,
+C080,identifier_conflict,demo medicine 99,,85,noMatch,,
+C081,similar_negative,demo medical 03,,85,noMatch,,
+C082,similar_negative,demo machine 05,,85,noMatch,,
+C083,similar_negative,demo medics 07,,85,noMatch,,
+C084,similar_negative,demo medicals 09,,85,noMatch,,
+C085,similar_negative,demo medicate 03,,85,fuzzySuggestion,demo-03,demo-03
+C086,similar_negative,demo genetic 05,,85,fuzzySuggestion,demo-05,demo-05
+C087,similar_negative,demo genesis 07,,85,fuzzySuggestion,demo-07,demo-07
+C088,similar_negative,demo general 09,,85,fuzzySuggestion,demo-09,demo-09
+C089,similar_negative,demo media 05,,85,noMatch,,
+C090,similar_negative,demo generator 03,,85,noMatch,,
+C091,unrelated,city library,,85,noMatch,,
+C092,unrelated,train ticket,,85,noMatch,,
+C093,unrelated,blue umbrella,,85,noMatch,,
+C094,unrelated,coffee shop,,85,noMatch,,
+C095,unrelated,school bag,,85,noMatch,,
+C096,unrelated,sports centre,,85,noMatch,,
+C097,unrelated,book store,,85,noMatch,,
+C098,unrelated,paper clip,,85,noMatch,,
+C099,unrelated,morning bus,,85,noMatch,,
+C100,unrelated,phone charger,,85,noMatch,,
+C001,exact,demo medicine 03,demo-03,90,uniqueExact,demo-03,demo-03
+C002,exact,demo medicine 05,demo-05,90,uniqueExact,demo-05,demo-05
+C003,exact,demo medicine 07,demo-07,90,uniqueExact,demo-07,demo-07
+C004,exact,demo medicine 09,demo-09,90,uniqueExact,demo-09,demo-09
+C005,exact,demo generic 03,demo-03,90,uniqueExact,demo-03,demo-03
+C006,exact,demo generic 05,demo-05,90,uniqueExact,demo-05,demo-05
+C007,exact,demo generic 07,demo-07,90,uniqueExact,demo-07,demo-07
+C008,exact,demo generic 09,demo-09,90,uniqueExact,demo-09,demo-09
+C009,exact,"demo medicine 03
+demo generic 03",demo-03,90,uniqueExact,demo-03,demo-03
+C010,exact,"demo medicine 05
+demo generic 05",demo-05,90,uniqueExact,demo-05,demo-05
+C011,substitution_1,demo nedicine 03,demo-03,90,fuzzySuggestion,demo-03,demo-03
+C012,substitution_1,demo m3dicine 05,demo-05,90,fuzzySuggestion,demo-05,demo-05
+C013,substitution_1,demo med1cine 07,demo-07,90,fuzzySuggestion,demo-07,demo-07
+C014,substitution_1,demo medioine 09,demo-09,90,fuzzySuggestion,demo-09,demo-09
+C015,substitution_1,demo genetic 03,demo-03,90,fuzzySuggestion,demo-03,demo-03
+C016,substitution_1,demo gener1c 05,demo-05,90,fuzzySuggestion,demo-05,demo-05
+C017,substitution_1,demo generio 07,demo-07,90,fuzzySuggestion,demo-07,demo-07
+C018,substitution_1,demo qeneric 09,demo-09,90,fuzzySuggestion,demo-09,demo-09
+C019,substitution_1,demo med1cine 03,demo-03,90,fuzzySuggestion,demo-03,demo-03
+C020,substitution_1,demo medioine 05,demo-05,90,fuzzySuggestion,demo-05,demo-05
+C021,substitution_1,demo medic1ne 07,demo-07,90,fuzzySuggestion,demo-07,demo-07
+C022,substitution_1,demo medicime 09,demo-09,90,fuzzySuggestion,demo-09,demo-09
+C023,substitution_1,demo generio 03,demo-03,90,fuzzySuggestion,demo-03,demo-03
+C024,substitution_1,demo qeneric 05,demo-05,90,fuzzySuggestion,demo-05,demo-05
+C025,substitution_1,demo g3neric 07,demo-07,90,fuzzySuggestion,demo-07,demo-07
+C026,substitution_2,demo n3dicine 03,demo-03,90,noMatch,,
+C027,substitution_2,demo m3d1cine 05,demo-05,90,noMatch,,
+C028,substitution_2,demo med1oine 07,demo-07,90,noMatch,,
+C029,substitution_2,demo medio1ne 09,demo-09,90,noMatch,,
+C030,substitution_2,demo genet1c 03,demo-03,90,noMatch,,
+C031,substitution_2,demo gener1o 05,demo-05,90,noMatch,,
+C032,substitution_2,demo qenerio 07,demo-07,90,noMatch,,
+C033,substitution_2,demo q3neric 09,demo-09,90,noMatch,,
+C034,substitution_2,demo med1oine 03,demo-03,90,noMatch,,
+C035,substitution_2,demo medio1ne 05,demo-05,90,noMatch,,
+C036,substitution_2,demo medic1me 07,demo-07,90,noMatch,,
+C037,substitution_2,demo medicim3 09,demo-09,90,noMatch,,
+C038,substitution_2,demo qenerio 03,demo-03,90,noMatch,,
+C039,substitution_2,demo q3neric 05,demo-05,90,noMatch,,
+C040,substitution_2,demo g3meric 07,demo-07,90,noMatch,,
+C041,substitution_3,demo n3d1cine 03,demo-03,90,noMatch,,
+C042,substitution_3,demo m3d1oine 05,demo-05,90,noMatch,,
+C043,substitution_3,demo med1o1ne 07,demo-07,90,noMatch,,
+C044,substitution_3,demo medio1me 09,demo-09,90,noMatch,,
+C045,substitution_3,demo genet1o 03,demo-03,90,noMatch,,
+C046,substitution_3,demo qener1o 05,demo-05,90,noMatch,,
+C047,substitution_3,demo q3nerio 07,demo-07,90,noMatch,,
+C048,substitution_3,demo q3meric 09,demo-09,90,noMatch,,
+C049,substitution_3,demo med1o1ne 03,demo-03,90,noMatch,,
+C050,substitution_3,demo medio1me 05,demo-05,90,noMatch,,
+C051,deletion,demo mdicine 03,demo-03,90,fuzzySuggestion,demo-03,demo-03
+C052,insertion,demo meedicine 03,demo-03,90,fuzzySuggestion,demo-03,demo-03
+C053,deletion,demo meicine 05,demo-05,90,fuzzySuggestion,demo-05,demo-05
+C054,insertion,demo meddicine 05,demo-05,90,fuzzySuggestion,demo-05,demo-05
+C055,deletion,demo medcine 07,demo-07,90,fuzzySuggestion,demo-07,demo-07
+C056,insertion,demo mediicine 07,demo-07,90,fuzzySuggestion,demo-07,demo-07
+C057,deletion,demo mediine 09,demo-09,90,fuzzySuggestion,demo-09,demo-09
+C058,insertion,demo mediccine 09,demo-09,90,fuzzySuggestion,demo-09,demo-09
+C059,deletion,demo gneric 03,demo-03,90,fuzzySuggestion,demo-03,demo-03
+C060,insertion,demo geeneric 03,demo-03,90,fuzzySuggestion,demo-03,demo-03
+C061,deletion,demo geeric 05,demo-05,90,fuzzySuggestion,demo-05,demo-05
+C062,insertion,demo genneric 05,demo-05,90,fuzzySuggestion,demo-05,demo-05
+C063,deletion,demo genric 07,demo-07,90,fuzzySuggestion,demo-07,demo-07
+C064,insertion,demo geneeric 07,demo-07,90,fuzzySuggestion,demo-07,demo-07
+C065,deletion,demo geneic 09,demo-09,90,fuzzySuggestion,demo-09,demo-09
+C066,insertion,demo generric 09,demo-09,90,fuzzySuggestion,demo-09,demo-09
+C067,deletion,demo meicine 03,demo-03,90,fuzzySuggestion,demo-03,demo-03
+C068,insertion,demo meddicine 03,demo-03,90,fuzzySuggestion,demo-03,demo-03
+C069,deletion,demo medcine 05,demo-05,90,fuzzySuggestion,demo-05,demo-05
+C070,insertion,demo mediicine 05,demo-05,90,fuzzySuggestion,demo-05,demo-05
+C071,identifier_conflict,demo medicine 11,,90,noMatch,,
+C072,identifier_conflict,demo medicine 12,,90,noMatch,,
+C073,identifier_conflict,demo medicine 13,,90,noMatch,,
+C074,identifier_conflict,demo medicine 14,,90,noMatch,,
+C075,identifier_conflict,demo medicine 15,,90,noMatch,,
+C076,identifier_conflict,demo medicine 16,,90,noMatch,,
+C077,identifier_conflict,demo medicine 17,,90,noMatch,,
+C078,identifier_conflict,demo medicine 18,,90,noMatch,,
+C079,identifier_conflict,demo medicine 19,,90,noMatch,,
+C080,identifier_conflict,demo medicine 99,,90,noMatch,,
+C081,similar_negative,demo medical 03,,90,noMatch,,
+C082,similar_negative,demo machine 05,,90,noMatch,,
+C083,similar_negative,demo medics 07,,90,noMatch,,
+C084,similar_negative,demo medicals 09,,90,noMatch,,
+C085,similar_negative,demo medicate 03,,90,noMatch,,
+C086,similar_negative,demo genetic 05,,90,fuzzySuggestion,demo-05,demo-05
+C087,similar_negative,demo genesis 07,,90,noMatch,,
+C088,similar_negative,demo general 09,,90,noMatch,,
+C089,similar_negative,demo media 05,,90,noMatch,,
+C090,similar_negative,demo generator 03,,90,noMatch,,
+C091,unrelated,city library,,90,noMatch,,
+C092,unrelated,train ticket,,90,noMatch,,
+C093,unrelated,blue umbrella,,90,noMatch,,
+C094,unrelated,coffee shop,,90,noMatch,,
+C095,unrelated,school bag,,90,noMatch,,
+C096,unrelated,sports centre,,90,noMatch,,
+C097,unrelated,book store,,90,noMatch,,
+C098,unrelated,paper clip,,90,noMatch,,
+C099,unrelated,morning bus,,90,noMatch,,
+C100,unrelated,phone charger,,90,noMatch,,
+C001,exact,demo medicine 03,demo-03,95,uniqueExact,demo-03,demo-03
+C002,exact,demo medicine 05,demo-05,95,uniqueExact,demo-05,demo-05
+C003,exact,demo medicine 07,demo-07,95,uniqueExact,demo-07,demo-07
+C004,exact,demo medicine 09,demo-09,95,uniqueExact,demo-09,demo-09
+C005,exact,demo generic 03,demo-03,95,uniqueExact,demo-03,demo-03
+C006,exact,demo generic 05,demo-05,95,uniqueExact,demo-05,demo-05
+C007,exact,demo generic 07,demo-07,95,uniqueExact,demo-07,demo-07
+C008,exact,demo generic 09,demo-09,95,uniqueExact,demo-09,demo-09
+C009,exact,"demo medicine 03
+demo generic 03",demo-03,95,uniqueExact,demo-03,demo-03
+C010,exact,"demo medicine 05
+demo generic 05",demo-05,95,uniqueExact,demo-05,demo-05
+C011,substitution_1,demo nedicine 03,demo-03,95,noMatch,,
+C012,substitution_1,demo m3dicine 05,demo-05,95,noMatch,,
+C013,substitution_1,demo med1cine 07,demo-07,95,noMatch,,
+C014,substitution_1,demo medioine 09,demo-09,95,noMatch,,
+C015,substitution_1,demo genetic 03,demo-03,95,noMatch,,
+C016,substitution_1,demo gener1c 05,demo-05,95,noMatch,,
+C017,substitution_1,demo generio 07,demo-07,95,noMatch,,
+C018,substitution_1,demo qeneric 09,demo-09,95,noMatch,,
+C019,substitution_1,demo med1cine 03,demo-03,95,noMatch,,
+C020,substitution_1,demo medioine 05,demo-05,95,noMatch,,
+C021,substitution_1,demo medic1ne 07,demo-07,95,noMatch,,
+C022,substitution_1,demo medicime 09,demo-09,95,noMatch,,
+C023,substitution_1,demo generio 03,demo-03,95,noMatch,,
+C024,substitution_1,demo qeneric 05,demo-05,95,noMatch,,
+C025,substitution_1,demo g3neric 07,demo-07,95,noMatch,,
+C026,substitution_2,demo n3dicine 03,demo-03,95,noMatch,,
+C027,substitution_2,demo m3d1cine 05,demo-05,95,noMatch,,
+C028,substitution_2,demo med1oine 07,demo-07,95,noMatch,,
+C029,substitution_2,demo medio1ne 09,demo-09,95,noMatch,,
+C030,substitution_2,demo genet1c 03,demo-03,95,noMatch,,
+C031,substitution_2,demo gener1o 05,demo-05,95,noMatch,,
+C032,substitution_2,demo qenerio 07,demo-07,95,noMatch,,
+C033,substitution_2,demo q3neric 09,demo-09,95,noMatch,,
+C034,substitution_2,demo med1oine 03,demo-03,95,noMatch,,
+C035,substitution_2,demo medio1ne 05,demo-05,95,noMatch,,
+C036,substitution_2,demo medic1me 07,demo-07,95,noMatch,,
+C037,substitution_2,demo medicim3 09,demo-09,95,noMatch,,
+C038,substitution_2,demo qenerio 03,demo-03,95,noMatch,,
+C039,substitution_2,demo q3neric 05,demo-05,95,noMatch,,
+C040,substitution_2,demo g3meric 07,demo-07,95,noMatch,,
+C041,substitution_3,demo n3d1cine 03,demo-03,95,noMatch,,
+C042,substitution_3,demo m3d1oine 05,demo-05,95,noMatch,,
+C043,substitution_3,demo med1o1ne 07,demo-07,95,noMatch,,
+C044,substitution_3,demo medio1me 09,demo-09,95,noMatch,,
+C045,substitution_3,demo genet1o 03,demo-03,95,noMatch,,
+C046,substitution_3,demo qener1o 05,demo-05,95,noMatch,,
+C047,substitution_3,demo q3nerio 07,demo-07,95,noMatch,,
+C048,substitution_3,demo q3meric 09,demo-09,95,noMatch,,
+C049,substitution_3,demo med1o1ne 03,demo-03,95,noMatch,,
+C050,substitution_3,demo medio1me 05,demo-05,95,noMatch,,
+C051,deletion,demo mdicine 03,demo-03,95,noMatch,,
+C052,insertion,demo meedicine 03,demo-03,95,noMatch,,
+C053,deletion,demo meicine 05,demo-05,95,noMatch,,
+C054,insertion,demo meddicine 05,demo-05,95,noMatch,,
+C055,deletion,demo medcine 07,demo-07,95,noMatch,,
+C056,insertion,demo mediicine 07,demo-07,95,noMatch,,
+C057,deletion,demo mediine 09,demo-09,95,noMatch,,
+C058,insertion,demo mediccine 09,demo-09,95,noMatch,,
+C059,deletion,demo gneric 03,demo-03,95,noMatch,,
+C060,insertion,demo geeneric 03,demo-03,95,noMatch,,
+C061,deletion,demo geeric 05,demo-05,95,noMatch,,
+C062,insertion,demo genneric 05,demo-05,95,noMatch,,
+C063,deletion,demo genric 07,demo-07,95,noMatch,,
+C064,insertion,demo geneeric 07,demo-07,95,noMatch,,
+C065,deletion,demo geneic 09,demo-09,95,noMatch,,
+C066,insertion,demo generric 09,demo-09,95,noMatch,,
+C067,deletion,demo meicine 03,demo-03,95,noMatch,,
+C068,insertion,demo meddicine 03,demo-03,95,noMatch,,
+C069,deletion,demo medcine 05,demo-05,95,noMatch,,
+C070,insertion,demo mediicine 05,demo-05,95,noMatch,,
+C071,identifier_conflict,demo medicine 11,,95,noMatch,,
+C072,identifier_conflict,demo medicine 12,,95,noMatch,,
+C073,identifier_conflict,demo medicine 13,,95,noMatch,,
+C074,identifier_conflict,demo medicine 14,,95,noMatch,,
+C075,identifier_conflict,demo medicine 15,,95,noMatch,,
+C076,identifier_conflict,demo medicine 16,,95,noMatch,,
+C077,identifier_conflict,demo medicine 17,,95,noMatch,,
+C078,identifier_conflict,demo medicine 18,,95,noMatch,,
+C079,identifier_conflict,demo medicine 19,,95,noMatch,,
+C080,identifier_conflict,demo medicine 99,,95,noMatch,,
+C081,similar_negative,demo medical 03,,95,noMatch,,
+C082,similar_negative,demo machine 05,,95,noMatch,,
+C083,similar_negative,demo medics 07,,95,noMatch,,
+C084,similar_negative,demo medicals 09,,95,noMatch,,
+C085,similar_negative,demo medicate 03,,95,noMatch,,
+C086,similar_negative,demo genetic 05,,95,noMatch,,
+C087,similar_negative,demo genesis 07,,95,noMatch,,
+C088,similar_negative,demo general 09,,95,noMatch,,
+C089,similar_negative,demo media 05,,95,noMatch,,
+C090,similar_negative,demo generator 03,,95,noMatch,,
+C091,unrelated,city library,,95,noMatch,,
+C092,unrelated,train ticket,,95,noMatch,,
+C093,unrelated,blue umbrella,,95,noMatch,,
+C094,unrelated,coffee shop,,95,noMatch,,
+C095,unrelated,school bag,,95,noMatch,,
+C096,unrelated,sports centre,,95,noMatch,,
+C097,unrelated,book store,,95,noMatch,,
+C098,unrelated,paper clip,,95,noMatch,,
+C099,unrelated,morning bus,,95,noMatch,,
+C100,unrelated,phone charger,,95,noMatch,,
