@@ -1,0 +1,2 @@
+﻿total_images,known_images,correct_identifications,total_characters,character_errors,total_words,word_errors,overall_cer_percent,overall_wer_percent,top1_accuracy_percent,true_positive,true_negative,false_positive,false_negative,catalog_detection_accuracy_percent,precision_percent,recall_percent,specificity_percent,f1_score_percent,average_ocr_time_ms,average_ocr_time_seconds
+7,4,4,670,182,106,38,27.164179104477608,35.84905660377358,100.0,4,2,1,0,85.71428571428571,80.0,100.0,66.66666666666666,88.88888888888889,10206.42857142857,10.206428571428571

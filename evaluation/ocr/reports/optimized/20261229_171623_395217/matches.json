@@ -1,0 +1,80 @@
+{
+  "known_01": {
+    "status": "uniqueExact",
+    "id": "demo-03",
+    "field": "brand",
+    "score": 100.0,
+    "count": 1,
+    "exact": 1,
+    "margin": null,
+    "candidate_ids": [
+      "demo-03"
+    ]
+  },
+  "known_02": {
+    "status": "uniqueExact",
+    "id": "demo-07",
+    "field": "brand",
+    "score": 100.0,
+    "count": 1,
+    "exact": 1,
+    "margin": null,
+    "candidate_ids": [
+      "demo-07"
+    ]
+  },
+  "unknown_01": {
+    "status": "noMatch",
+    "id": null,
+    "field": null,
+    "score": null,
+    "count": 0,
+    "exact": 0,
+    "margin": null,
+    "candidate_ids": []
+  },
+  "known_03": {
+    "status": "uniqueExact",
+    "id": "demo-05",
+    "field": "brand",
+    "score": 100.0,
+    "count": 1,
+    "exact": 1,
+    "margin": null,
+    "candidate_ids": [
+      "demo-05"
+    ]
+  },
+  "known_04": {
+    "status": "uniqueExact",
+    "id": "demo-09",
+    "field": "brand",
+    "score": 100.0,
+    "count": 1,
+    "exact": 1,
+    "margin": null,
+    "candidate_ids": [
+      "demo-09"
+    ]
+  },
+  "unknown_02": {
+    "status": "noMatch",
+    "id": null,
+    "field": null,
+    "score": null,
+    "count": 0,
+    "exact": 0,
+    "margin": null,
+    "candidate_ids": []
+  },
+  "unknown_03": {
+    "status": "noMatch",
+    "id": null,
+    "field": null,
+    "score": null,
+    "count": 0,
+    "exact": 0,
+    "margin": null,
+    "candidate_ids": []
+  }
+}

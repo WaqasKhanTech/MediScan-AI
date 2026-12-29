@@ -1,0 +1,8 @@
+﻿image_id,known,expected_id,before_status,after_status,before_id,after_id,before_count,after_count,before_any,after_any,before_unique,after_unique,after_exact_count,after_field,after_similarity_pct,after_margin_pp
+known_01,True,demo-03,unique_exact,uniqueExact,demo-03,demo-03,10,1,True,True,True,True,1,brand,100.0,
+known_02,True,demo-07,unique_exact,uniqueExact,demo-07,demo-07,10,1,True,True,True,True,1,brand,100.0,
+unknown_01,False,,no_match,noMatch,,,0,0,False,False,False,False,0,,,
+known_03,True,demo-05,unique_exact,uniqueExact,demo-05,demo-05,10,1,True,True,True,True,1,brand,100.0,
+known_04,True,demo-09,unique_exact,uniqueExact,demo-09,demo-09,10,1,True,True,True,True,1,brand,100.0,
+unknown_02,False,,no_match,noMatch,,,0,0,False,False,False,False,0,,,
+unknown_03,False,,fuzzy_suggestion,noMatch,demo-09,,10,0,True,False,False,False,0,,,
