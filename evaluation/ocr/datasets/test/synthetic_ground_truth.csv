@@ -1,0 +1,49 @@
+﻿image_id,image_path,ground_truth_text,expected_medicine_id,catalog_present,image_condition,source_group,category,reference_scope
+test_demo-01_clear,images/test/known/test_demo-01_clear.png,"DEMO MEDICINE 01
+DEMO GENERIC 01",demo-01,true,clear,demo-01,known,visible_text
+test_demo-01_blurry,images/test/known/test_demo-01_blurry.png,"DEMO MEDICINE 01
+DEMO GENERIC 01",demo-01,true,blurry,demo-01,known,visible_text
+test_demo-01_angled,images/test/known/test_demo-01_angled.png,"DEMO MEDICINE 01
+DEMO GENERIC 01",demo-01,true,angled,demo-01,known,visible_text
+test_demo-02_clear,images/test/known/test_demo-02_clear.png,"DEMO MEDICINE 02
+DEMO GENERIC 02",demo-02,true,clear,demo-02,known,visible_text
+test_demo-02_low_light,images/test/known/test_demo-02_low_light.png,"DEMO MEDICINE 02
+DEMO GENERIC 02",demo-02,true,low_light,demo-02,known,visible_text
+test_demo-02_partial,images/test/known/test_demo-02_partial.png,"DEMO MEDICINE 02
+DEMO GENERIC 02",demo-02,true,partial,demo-02,known,full_label_recovery
+test_demo-04_clear,images/test/known/test_demo-04_clear.png,"DEMO MEDICINE 04
+DEMO GENERIC 04",demo-04,true,clear,demo-04,known,visible_text
+test_demo-04_blurry,images/test/known/test_demo-04_blurry.png,"DEMO MEDICINE 04
+DEMO GENERIC 04",demo-04,true,blurry,demo-04,known,visible_text
+test_demo-04_angled,images/test/known/test_demo-04_angled.png,"DEMO MEDICINE 04
+DEMO GENERIC 04",demo-04,true,angled,demo-04,known,visible_text
+test_demo-06_clear,images/test/known/test_demo-06_clear.png,"DEMO MEDICINE 06
+DEMO GENERIC 06",demo-06,true,clear,demo-06,known,visible_text
+test_demo-06_low_light,images/test/known/test_demo-06_low_light.png,"DEMO MEDICINE 06
+DEMO GENERIC 06",demo-06,true,low_light,demo-06,known,visible_text
+test_demo-06_partial,images/test/known/test_demo-06_partial.png,"DEMO MEDICINE 06
+DEMO GENERIC 06",demo-06,true,partial,demo-06,known,full_label_recovery
+test_demo-08_clear,images/test/known/test_demo-08_clear.png,"DEMO MEDICINE 08
+DEMO GENERIC 08",demo-08,true,clear,demo-08,known,visible_text
+test_demo-08_blurry,images/test/known/test_demo-08_blurry.png,"DEMO MEDICINE 08
+DEMO GENERIC 08",demo-08,true,blurry,demo-08,known,visible_text
+test_demo-08_angled,images/test/known/test_demo-08_angled.png,"DEMO MEDICINE 08
+DEMO GENERIC 08",demo-08,true,angled,demo-08,known,visible_text
+test_demo-10_clear,images/test/known/test_demo-10_clear.png,"DEMO MEDICINE 10
+DEMO GENERIC 10",demo-10,true,clear,demo-10,known,visible_text
+test_demo-10_low_light,images/test/known/test_demo-10_low_light.png,"DEMO MEDICINE 10
+DEMO GENERIC 10",demo-10,true,low_light,demo-10,known,visible_text
+test_demo-10_partial,images/test/known/test_demo-10_partial.png,"DEMO MEDICINE 10
+DEMO GENERIC 10",demo-10,true,partial,demo-10,known,full_label_recovery
+test_absent-20_clear,images/test/unknown/test_absent-20_clear.png,"DEMO MEDICINE 20
+DEMO GENERIC 20",,false,clear,absent-20,numeric_conflict,visible_text
+test_absent-50_clear,images/test/unknown/test_absent-50_clear.png,"DEMO MEDICINE 50
+DEMO GENERIC 50",,false,clear,absent-50,numeric_conflict,visible_text
+test_absent-90_clear,images/test/unknown/test_absent-90_clear.png,"DEMO MEDICINE 90
+DEMO GENERIC 90",,false,clear,absent-90,numeric_conflict,visible_text
+test_paper-folder_clear,images/test/unknown/test_paper-folder_clear.png,"PAPER FOLDER
+GENERAL INFORMATION",,false,clear,paper-folder,non_medicine,visible_text
+test_garden-tools_clear,images/test/unknown/test_garden-tools_clear.png,"GARDEN TOOLS
+GENERAL INFORMATION",,false,clear,garden-tools,non_medicine,visible_text
+test_office-supplies_clear,images/test/unknown/test_office-supplies_clear.png,"OFFICE SUPPLIES
+GENERAL INFORMATION",,false,clear,office-supplies,non_medicine,visible_text

@@ -1,0 +1,37 @@
+﻿image_id,image_path,ground_truth_text,expected_medicine_id,catalog_present,image_condition
+known_01,images/known/known_01.png,"DEMO MEDICINE 03
+DEMO GENERIC 03",demo-03,true,clear
+known_02,images/known/known_02.png,"DEMO MEDICINE 07
+DEMO GENERIC 07",demo-07,true,clear
+unknown_01,images/unknown/unknown_01.jpg,"CCM Fenofibrate
+Fenofibrate 160mg
+3 x 10's Tablets
+Please refer to product leaflet for further information.
+Store in a dry place below 30°C.
+Protect from light.
+For oral administration
+Keep out of reach of children.
+Jauhi daripada kanak-kanak.
+LOT: 2002095
+MFG: 02/2020
+EXP: 02/2023
+CONTROLLED MEDICINE
+UBAT TERKAWAL
+Reg. No: MAL 14085013AZ
+1500006460 V.1",,false,angled
+known_03,images/known/demo-05.png,"DEMO MEDICINE 05
+DEMO GENERIC 05",demo-05,true,blurry
+known_04,images/known/demo-09.png,"DEMO MEDICINE 09
+DEMO GENERIC 09",demo-09,true,angled
+unknown_02,images/unknown/unknown_02.jpg,"ЄВРОКСИМ
+EUROXIME
+euro Lifecare
+Заявник:
+Євро Лайфкер Лтд
+Applicant:
+Euro Lifecare Ltd
+1st Floor, 26, Fouberts Place, London,
+United Kingdom.
+euro Lifecare",,false,clear
+unknown_03,images/unknown/unknown_03.png,"DEMO MEDICINE 99
+DEMO GENERIC 99",,false,clear

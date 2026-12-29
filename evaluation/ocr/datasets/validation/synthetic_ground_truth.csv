@@ -1,0 +1,33 @@
+﻿image_id,image_path,ground_truth_text,expected_medicine_id,catalog_present,image_condition,source_group,category,reference_scope
+validation_demo-03_clear,images/validation/known/validation_demo-03_clear.png,"DEMO MEDICINE 03
+DEMO GENERIC 03",demo-03,true,clear,demo-03,known,visible_text
+validation_demo-03_blurry,images/validation/known/validation_demo-03_blurry.png,"DEMO MEDICINE 03
+DEMO GENERIC 03",demo-03,true,blurry,demo-03,known,visible_text
+validation_demo-03_angled,images/validation/known/validation_demo-03_angled.png,"DEMO MEDICINE 03
+DEMO GENERIC 03",demo-03,true,angled,demo-03,known,visible_text
+validation_demo-05_clear,images/validation/known/validation_demo-05_clear.png,"DEMO MEDICINE 05
+DEMO GENERIC 05",demo-05,true,clear,demo-05,known,visible_text
+validation_demo-05_low_light,images/validation/known/validation_demo-05_low_light.png,"DEMO MEDICINE 05
+DEMO GENERIC 05",demo-05,true,low_light,demo-05,known,visible_text
+validation_demo-05_partial,images/validation/known/validation_demo-05_partial.png,"DEMO MEDICINE 05
+DEMO GENERIC 05",demo-05,true,partial,demo-05,known,full_label_recovery
+validation_demo-07_clear,images/validation/known/validation_demo-07_clear.png,"DEMO MEDICINE 07
+DEMO GENERIC 07",demo-07,true,clear,demo-07,known,visible_text
+validation_demo-07_blurry,images/validation/known/validation_demo-07_blurry.png,"DEMO MEDICINE 07
+DEMO GENERIC 07",demo-07,true,blurry,demo-07,known,visible_text
+validation_demo-07_angled,images/validation/known/validation_demo-07_angled.png,"DEMO MEDICINE 07
+DEMO GENERIC 07",demo-07,true,angled,demo-07,known,visible_text
+validation_demo-09_clear,images/validation/known/validation_demo-09_clear.png,"DEMO MEDICINE 09
+DEMO GENERIC 09",demo-09,true,clear,demo-09,known,visible_text
+validation_demo-09_low_light,images/validation/known/validation_demo-09_low_light.png,"DEMO MEDICINE 09
+DEMO GENERIC 09",demo-09,true,low_light,demo-09,known,visible_text
+validation_demo-09_partial,images/validation/known/validation_demo-09_partial.png,"DEMO MEDICINE 09
+DEMO GENERIC 09",demo-09,true,partial,demo-09,known,full_label_recovery
+validation_absent-11_clear,images/validation/unknown/validation_absent-11_clear.png,"DEMO MEDICINE 11
+DEMO GENERIC 11",,false,clear,absent-11,numeric_conflict,visible_text
+validation_absent-19_clear,images/validation/unknown/validation_absent-19_clear.png,"DEMO MEDICINE 19
+DEMO GENERIC 19",,false,clear,absent-19,numeric_conflict,visible_text
+validation_city-library_clear,images/validation/unknown/validation_city-library_clear.png,"CITY LIBRARY
+GENERAL INFORMATION",,false,clear,city-library,non_medicine,visible_text
+validation_train-ticket_clear,images/validation/unknown/validation_train-ticket_clear.png,"TRAIN TICKET
+GENERAL INFORMATION",,false,clear,train-ticket,non_medicine,visible_text

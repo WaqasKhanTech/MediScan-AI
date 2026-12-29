@@ -1,0 +1,152 @@
+﻿image_id,image_path,ground_truth_text,expected_medicine_id,catalog_present,image_condition,source_group,category,reference_scope,raw_ocr_text,recognized_lines,ocr_processing_time_ms,matching_time_us,match_status,predicted_medicine_id,predicted_medicine_name,matched_field,name_similarity_percent,exact_match_count,candidate_count,score_margin_percentage_points,candidate_ids,any_candidate,unique_exact,empty_ocr,cer_pct,wer_pct
+test_demo-01_clear,images/test/known/test_demo-01_clear.png,"DEMO MEDICINE 01
+DEMO GENERIC 01",demo-01,true,clear,demo-01,known,visible_text,"DEMO MEDICINE 01
+DEMO GENERIC 01",2,4369,142715,uniqueExact,demo-01,Demo Medicine 01,brand,100.0,1,1,,demo-01,True,True,False,0.0,0.0
+test_demo-01_blurry,images/test/known/test_demo-01_blurry.png,"DEMO MEDICINE 01
+DEMO GENERIC 01",demo-01,true,blurry,demo-01,known,visible_text,"DEMO MEDICINE 01
+DEMO GENERIC O1",2,668,92538,uniqueExact,demo-01,Demo Medicine 01,brand,100.0,1,10,13.33333333333333,demo-01|demo-02|demo-03|demo-04|demo-05|demo-06|demo-07|demo-08|demo-09|demo-10,True,True,False,3.12,16.67
+test_demo-01_angled,images/test/known/test_demo-01_angled.png,"DEMO MEDICINE 01
+DEMO GENERIC 01",demo-01,true,angled,demo-01,known,visible_text,"DEMO MEDICINE 01
+DEMO GENERIC 01",2,2115,37523,uniqueExact,demo-01,Demo Medicine 01,brand,100.0,1,1,,demo-01,True,True,False,0.0,0.0
+test_demo-02_clear,images/test/known/test_demo-02_clear.png,"DEMO MEDICINE 02
+DEMO GENERIC 02",demo-02,true,clear,demo-02,known,visible_text,"DEMO MEDICINE 02
+DEMO GENERIC 02",2,747,50900,uniqueExact,demo-02,Demo Medicine 02,brand,100.0,1,1,,demo-02,True,True,False,0.0,0.0
+test_demo-02_low_light,images/test/known/test_demo-02_low_light.png,"DEMO MEDICINE 02
+DEMO GENERIC 02",demo-02,true,low_light,demo-02,known,visible_text,"DEMO MEDICINE 02
+DEMO GENERIC 02",2,656,19277,uniqueExact,demo-02,Demo Medicine 02,brand,100.0,1,1,,demo-02,True,True,False,0.0,0.0
+test_demo-02_partial,images/test/known/test_demo-02_partial.png,"DEMO MEDICINE 02
+DEMO GENERIC 02",demo-02,true,partial,demo-02,known,full_label_recovery,"D D MO MEDICINE 02
+DEMO GENERIC 02",2,776,20605,uniqueExact,demo-02,Demo Medicine 02,generic,100.0,1,1,,demo-02,True,True,False,9.38,50.0
+test_demo-04_clear,images/test/known/test_demo-04_clear.png,"DEMO MEDICINE 04
+DEMO GENERIC 04",demo-04,true,clear,demo-04,known,visible_text,"DEMO MEDICINE 04
+DEMO GENERIC 04",2,860,74324,uniqueExact,demo-04,Demo Medicine 04,brand,100.0,1,1,,demo-04,True,True,False,0.0,0.0
+test_demo-04_blurry,images/test/known/test_demo-04_blurry.png,"DEMO MEDICINE 04
+DEMO GENERIC 04",demo-04,true,blurry,demo-04,known,visible_text,"DEMO MEDICINE 04
+DEMO GENERIC 04",2,1200,17716,uniqueExact,demo-04,Demo Medicine 04,brand,100.0,1,1,,demo-04,True,True,False,0.0,0.0
+test_demo-04_angled,images/test/known/test_demo-04_angled.png,"DEMO MEDICINE 04
+DEMO GENERIC 04",demo-04,true,angled,demo-04,known,visible_text,"DEMO MEDICINE 04
+DEMO GENERIC 04",2,1205,17484,uniqueExact,demo-04,Demo Medicine 04,brand,100.0,1,1,,demo-04,True,True,False,0.0,0.0
+test_demo-06_clear,images/test/known/test_demo-06_clear.png,"DEMO MEDICINE 06
+DEMO GENERIC 06",demo-06,true,clear,demo-06,known,visible_text,"DEMO MEDICINE 06
+DEMO GENERIC 06",2,606,21329,uniqueExact,demo-06,Demo Medicine 06,brand,100.0,1,1,,demo-06,True,True,False,0.0,0.0
+test_demo-06_low_light,images/test/known/test_demo-06_low_light.png,"DEMO MEDICINE 06
+DEMO GENERIC 06",demo-06,true,low_light,demo-06,known,visible_text,"DEMO MEDICINE 06
+DEMO GENERIC 06",2,690,17792,uniqueExact,demo-06,Demo Medicine 06,brand,100.0,1,1,,demo-06,True,True,False,0.0,0.0
+test_demo-06_partial,images/test/known/test_demo-06_partial.png,"DEMO MEDICINE 06
+DEMO GENERIC 06",demo-06,true,partial,demo-06,known,full_label_recovery,"D D MO MEDICINE 06
+DEMO GENERIC 06",2,712,15592,uniqueExact,demo-06,Demo Medicine 06,generic,100.0,1,1,,demo-06,True,True,False,9.38,50.0
+test_demo-08_clear,images/test/known/test_demo-08_clear.png,"DEMO MEDICINE 08
+DEMO GENERIC 08",demo-08,true,clear,demo-08,known,visible_text,"DEMO MEDICINE 08
+DEMO GENERIC 08",2,601,12382,uniqueExact,demo-08,Demo Medicine 08,brand,100.0,1,1,,demo-08,True,True,False,0.0,0.0
+test_demo-08_blurry,images/test/known/test_demo-08_blurry.png,"DEMO MEDICINE 08
+DEMO GENERIC 08",demo-08,true,blurry,demo-08,known,visible_text,"DEMO MEDICINE 08
+DEMO GENERIC 08",2,680,13202,uniqueExact,demo-08,Demo Medicine 08,brand,100.0,1,1,,demo-08,True,True,False,0.0,0.0
+test_demo-08_angled,images/test/known/test_demo-08_angled.png,"DEMO MEDICINE 08
+DEMO GENERIC 08",demo-08,true,angled,demo-08,known,visible_text,"DEMO MEDICINE 08
+DEMO GENERIC 08",2,722,16112,uniqueExact,demo-08,Demo Medicine 08,brand,100.0,1,1,,demo-08,True,True,False,0.0,0.0
+test_demo-10_clear,images/test/known/test_demo-10_clear.png,"DEMO MEDICINE 10
+DEMO GENERIC 10",demo-10,true,clear,demo-10,known,visible_text,"DEMO MEDICINE 10
+DEMO GENERIC 10",2,788,26688,uniqueExact,demo-10,Demo Medicine 10,brand,100.0,1,1,,demo-10,True,True,False,0.0,0.0
+test_demo-10_low_light,images/test/known/test_demo-10_low_light.png,"DEMO MEDICINE 10
+DEMO GENERIC 10",demo-10,true,low_light,demo-10,known,visible_text,"DEMO MEDICINE 10
+DEMO GENERIC 10",2,1029,30942,uniqueExact,demo-10,Demo Medicine 10,brand,100.0,1,1,,demo-10,True,True,False,0.0,0.0
+test_demo-10_partial,images/test/known/test_demo-10_partial.png,"DEMO MEDICINE 10
+DEMO GENERIC 10",demo-10,true,partial,demo-10,known,full_label_recovery,"D D MO MEDICINE 10
+DEMO GENERIC 10",2,1643,46881,uniqueExact,demo-10,Demo Medicine 10,generic,100.0,1,1,,demo-10,True,True,False,9.38,50.0
+test_absent-20_clear,images/test/unknown/test_absent-20_clear.png,"DEMO MEDICINE 20
+DEMO GENERIC 20",,false,clear,absent-20,numeric_conflict,visible_text,"DEMO MEDICINE 20
+DEMO GENERIC 20",2,731,18173,noMatch,,,,,0,0,,,False,False,False,0.0,0.0
+test_absent-50_clear,images/test/unknown/test_absent-50_clear.png,"DEMO MEDICINE 50
+DEMO GENERIC 50",,false,clear,absent-50,numeric_conflict,visible_text,"DEMO MEDICINE 50
+DEMO GENERIC 50",2,622,23435,noMatch,,,,,0,0,,,False,False,False,0.0,0.0
+test_absent-90_clear,images/test/unknown/test_absent-90_clear.png,"DEMO MEDICINE 90
+DEMO GENERIC 90",,false,clear,absent-90,numeric_conflict,visible_text,"DEMO MEDICINE 90
+DEMO GENERIC 90",2,625,26960,noMatch,,,,,0,0,,,False,False,False,0.0,0.0
+test_paper-folder_clear,images/test/unknown/test_paper-folder_clear.png,"PAPER FOLDER
+GENERAL INFORMATION",,false,clear,paper-folder,non_medicine,visible_text,"PAPER FOLDER
+GENERAL INFORMATION",2,656,18957,noMatch,,,,,0,0,,,False,False,False,0.0,0.0
+test_garden-tools_clear,images/test/unknown/test_garden-tools_clear.png,"GARDEN TOOLS
+GENERAL INFORMATION",,false,clear,garden-tools,non_medicine,visible_text,"GARDEN TOOLS
+GENERAL INFORMATION",2,723,17630,noMatch,,,,,0,0,,,False,False,False,0.0,0.0
+test_office-supplies_clear,images/test/unknown/test_office-supplies_clear.png,"OFFICE SUPPLIES
+GENERAL INFORMATION",,false,clear,office-supplies,non_medicine,visible_text,"OFFICE SUPPLIES
+GENERAL INFORMATION",2,902,18399,noMatch,,,,,0,0,,,False,False,False,0.0,0.0
+01_clear_medicine_box_flagyl,images/test/real/01_clear_medicine_box_flagyl.jpg,"Flagyl 400mg
+(Metronidazole)
+Antiamoebic and Anti-infective
+200 Film Coated Tablets
+SANOFI",,false,clear,flagyl,real_packaging,selected_front_latin,"Flagyl 400mg
+(Metronidazole)
+Antiamoebic and Anti-infective
+200 Film Coated Tablets
+SANOFI",5,1683,16956,noMatch,,,,,0,0,,,False,False,False,,
+02_angled_medicine_box_ponstan,images/test/real/02_angled_medicine_box_ponstan.jpg,"Pfizer
+Ponstan 250 mg
+(Mefenamic Acid)
+ANALGESIC AND ANTI-INFLAMMATORY
+WITH ANTI-PYRETIC PROPERTIES
+600 Tablets",,false,angled,ponstan,real_packaging,selected_front_latin,"Pfhzer
+Ponstan'
+(Mefenamic Acid)
+250 mg
+ANALGESIC AND ANT-INFLAMMATORY
+WITH ANT-PYRETIC PROPERTIES
+600 Tablets",7,1426,15577,noMatch,,,,,0,0,,,False,False,False,,
+03_blurry_medicine_box_amoxil,images/test/real/03_blurry_medicine_box_amoxil.jpg,"Amoxil
+(Amoxycillin)
+500 mg
+100 Capsules",,false,blurry,amoxil,real_packaging,selected_front_latin,"Amoxil
+(Amoxycillin)
+S00 mg
+103 Capuies
+500 mg",5,822,16784,noMatch,,,,,0,0,,,False,False,False,,
+04_blister_strip_amoxil,images/test/real/04_blister_strip_amoxil.jpg,"gsk GlaxoSmithKline
+500mg 02/2019",,false,blister,amoxil,real_packaging,single_repeat_latin,"SK
+Glaxosmithkling
+ithkline
+GlaxoSmithKline
+axo SmithKline
+gSk claxoSmithine
+BFA 500rg 22019
+dlaxoSmithKline
+thKline
+Omg 02/2019
+Carośnthi
+GlaxoSmithkKine
+gSk
+BFA 50mg t2S
+gSK Glaxo SmithKline
+SKGlaxo Smithaire",16,2393,102732,noMatch,,,,,0,0,,,False,False,False,,
+05_syrup_bottle_gaviscon,images/test/real/05_syrup_bottle_gaviscon.jpg,"GAVISCON
+LIQUID
+PEPPERMINT
+(ALGINATE COMPOUND)
+FAST SOOTHING RELIEF
+Heartburn & Indigestion
+Long Lasting",,false,bottle,gaviscon,real_packaging,selected_front_latin,"GAVISCON
+LIQUID
+PEPPERMMN
+(ALGINATE COMPOUND)
+FASTSOOTHING RELE
+Heartburn & indigestion
+Long Lasting",7,1656,37532,noMatch,,,,,0,0,,,False,False,False,,
+06_multilingual_arinac_urdu,images/test/real/06_multilingual_arinac_urdu.jpg,"ARINAC
+Forte
+(Ibuprofen/
+Pseudoephedrine HCl)
+400mg/60mg
+Abbott",,false,multilingual,arinac,real_packaging,selected_front_latin,"ARINAC
+Forte
+(lbuprofen/
+Pseudoephedrine HCI)
+400mg/6Omg
+Each film coated tablet contains:
+Ibuprofen Ph. Eur.
+400mg.
+Pseudoephedrine HCI U.S.P.. 60mg.
+Dosage: Adults & children over 12 years: -2bbesjsLi32
+One tablet 3 times a day.
+To be dispensed only on the prescription
+of a registered medical practitioner.
+Protect from excessive heat, light and moisture.
+Abbott",15,2802,12586,noMatch,,,,,0,0,,,False,False,False,,

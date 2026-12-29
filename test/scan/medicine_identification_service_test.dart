@@ -29,6 +29,51 @@ void main() {
     return MedicineCandidate(text: text, sourceLine: text);
   }
 
+  group('Demo identifier regression', () {
+    final service = MedicineIdentificationService(
+      loadMedicines: () async => List.generate(10, (i) {
+        final id = (i + 1).toString().padLeft(2, '0');
+        return testMedicine.copyWith(
+          id: 'demo-$id',
+          brandName: 'Demo Medicine $id',
+          genericName: 'Demo Generic $id',
+        );
+      }),
+    );
+
+    test('Unknown 99 returns no demo brand or generic suggestion', () async {
+      final results = await service.identify([
+        candidate('DEMO MEDICINE 99'),
+        candidate('DEMO GENERIC 99'),
+      ]);
+      expect(results, isEmpty);
+    });
+
+    test(
+      'Keeps the matching ID and removes conflicting alternatives',
+      () async {
+        final results = await service.identify([candidate('Demo Medicine 09')]);
+        expect(results.single.medicine.id, 'demo-09');
+        expect(results.single.isExact, isTrue);
+      },
+    );
+
+    test('Preserves a fuzzy spelling match with the correct ID', () async {
+      final results = await service.identify([candidate('DEMO MED1CINE 03')]);
+      expect(results.single.medicine.id, 'demo-03');
+      expect(results.single.isExact, isFalse);
+    });
+
+    test('One conflict does not discard a different valid pair', () async {
+      final results = await service.identify([
+        candidate('Demo Medicine 99'),
+        candidate('Demo Generic 05'),
+      ]);
+      expect(results.single.medicine.id, 'demo-05');
+      expect(results.single.matchedField, MedicineNameField.generic);
+    });
+  });
+
   group('MedicineIdentificationService', () {
     test('Finds an exact brand name match', () async {
       final service = MedicineIdentificationService(

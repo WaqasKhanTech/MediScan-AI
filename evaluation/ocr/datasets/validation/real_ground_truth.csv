@@ -1,0 +1,22 @@
+﻿image_id,image_path,ground_truth_text,expected_medicine_id,catalog_present,image_condition,source_group,category,reference_scope
+real_val_01,images/validation/real/real_val_01.jpg,"HALEON
+Panadol
+Paracetamol
+Pain & Fever
+Gentle on the Stomach
+100 Tablets",,false,clear,panadol,real_packaging,front_latin
+real_val_02,images/validation/real/real_val_02.jpg,"gsk GlaxoSmithKline
+625
+625 mg
+Augmentin
+(Co-amoxiclav)
+6 film coated tablets",,false,angled,augmentin,real_packaging,front_latin
+real_val_03,images/validation/real/real_val_03.jpg,"DISPRIN
+(ASPIRIN)",,false,angled_blister,disprin,real_packaging,single_repeat_latin
+real_val_04,images/validation/real/real_val_04.jpg,"BRUFEN
+(Ibuprofen)
+400mg
+Relieves pain
+Reduces fever
+Treats inflammation
+25 X 10 TABLETS",,false,low_light,brufen,real_packaging,front_latin

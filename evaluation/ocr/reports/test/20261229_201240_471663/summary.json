@@ -1,0 +1,65 @@
+{
+  "images": 30,
+  "known": 18,
+  "empty_ocr": 0,
+  "correct_leading_ids": 18,
+  "any_candidate": {
+    "tp": 18,
+    "tn": 12,
+    "fp": 0,
+    "fn": 0,
+    "accuracy_pct": 100.0,
+    "precision_pct": 100.0,
+    "recall_pct": 100.0,
+    "specificity_pct": 100.0,
+    "f1_pct": 100.0
+  },
+  "unique_exact": {
+    "tp": 18,
+    "tn": 12,
+    "fp": 0,
+    "fn": 0,
+    "accuracy_pct": 100.0,
+    "precision_pct": 100.0,
+    "recall_pct": 100.0,
+    "specificity_pct": 100.0,
+    "f1_pct": 100.0
+  },
+  "text_by_scope": {
+    "visible_text": {
+      "images": 21,
+      "chars": 675,
+      "words": 120,
+      "char_errors": 1,
+      "word_errors": 1,
+      "cer_pct": 0.15,
+      "wer_pct": 0.83
+    },
+    "full_label_recovery": {
+      "images": 3,
+      "chars": 96,
+      "words": 18,
+      "char_errors": 9,
+      "word_errors": 9,
+      "cer_pct": 9.38,
+      "wer_pct": 50.0
+    }
+  },
+  "excluded_from_full_text_scoring": 6,
+  "mean_ocr_ms": 1170.27,
+  "median_ocr_ms": 782.0,
+  "mean_matching_ms": 33.324,
+  "real_packages_any_candidate": {
+    "tp": 0,
+    "tn": 6,
+    "fp": 0,
+    "fn": 0,
+    "accuracy_pct": 100.0,
+    "precision_pct": null,
+    "recall_pct": null,
+    "specificity_pct": 100.0,
+    "f1_pct": null
+  },
+  "real_groups": 5,
+  "note": "Real photos scored for catalog rejection only. No full-text error rate for real packaging."
+}

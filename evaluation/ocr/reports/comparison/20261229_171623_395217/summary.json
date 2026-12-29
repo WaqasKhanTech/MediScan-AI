@@ -1,0 +1,51 @@
+{
+  "before_any": {
+    "tp": 4,
+    "tn": 2,
+    "fp": 1,
+    "fn": 0,
+    "accuracy_pct": 85.71,
+    "precision_pct": 80.0,
+    "recall_pct": 100.0,
+    "specificity_pct": 66.67,
+    "f1_pct": 88.89
+  },
+  "after_any": {
+    "tp": 4,
+    "tn": 3,
+    "fp": 0,
+    "fn": 0,
+    "accuracy_pct": 100.0,
+    "precision_pct": 100.0,
+    "recall_pct": 100.0,
+    "specificity_pct": 100.0,
+    "f1_pct": 100.0
+  },
+  "before_unique": {
+    "tp": 4,
+    "tn": 3,
+    "fp": 0,
+    "fn": 0,
+    "accuracy_pct": 100.0,
+    "precision_pct": 100.0,
+    "recall_pct": 100.0,
+    "specificity_pct": 100.0,
+    "f1_pct": 100.0
+  },
+  "after_unique": {
+    "tp": 4,
+    "tn": 3,
+    "fp": 0,
+    "fn": 0,
+    "accuracy_pct": 100.0,
+    "precision_pct": 100.0,
+    "recall_pct": 100.0,
+    "specificity_pct": 100.0,
+    "f1_pct": 100.0
+  },
+  "before_correct_leading_id_pct": 100.0,
+  "after_correct_leading_id_pct": 100.0,
+  "images": 7,
+  "known": 4,
+  "method": "Recorded OCR text, in-memory demo catalog 01-10. Any = candidates returned. Unique = unique exact name. Both measure catalog presence. No new OCR, SQLite or timing measurements."
+}

@@ -1,6 +1,7 @@
 import '../../medicine/models/medicine_model.dart';
 import '../models/medicine_candidate.dart';
 import '../models/medicine_identification_match.dart';
+import 'numeric_matcher.dart';
 import 'string_matcher.dart';
 
 /// Connects OCR name candidates to reference medicine records.
@@ -8,6 +9,7 @@ class MedicineIdentificationService {
   final Future<List<Medicine>> Function() _loadMedicines;
 
   final StringMatcher _matcher;
+  static const _numbers = NumericMatcher();
 
   MedicineIdentificationService({
     required Future<List<Medicine>> Function() loadMedicines,
@@ -56,6 +58,12 @@ class MedicineIdentificationService {
           );
 
           if (matches.isEmpty) {
+            continue;
+          }
+
+          // A conflict rules out this pair only. Keep checking other evidence.
+          if (_numbers.compare(candidate.text, entry.value) ==
+              NumericAssessment.conflict) {
             continue;
           }
 

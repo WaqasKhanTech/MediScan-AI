@@ -1,0 +1,32 @@
+﻿image_id,raw_ocr_text,predicted_medicine_id,predicted_medicine_name,match_status,matched_field,name_similarity_percent,exact_match_count,candidate_count,score_margin_percentage_points,ocr_processing_time_ms,recognized_lines,catalog_match_reported
+known_01,"DEMO MEDICINE 03
+DEMO GENERIC 03",demo-03,Demo Medicine 03,unique_exact,brand,100,1,10,6.25,6552,2,true
+known_02,"DEMO MEDICINE 07
+DEMO GENERIC 07",demo-07,Demo Medicine 07,unique_exact,brand,100,1,10,6.25,8283,2,true
+unknown_01,"CCM Fenoflbr
+Fenori brete 16me
+Please refer to product leaflet for further information.
+Store ina dry place below 30°C.
+Protect from light.
+For oral administration
+Keep out of reach of children.
+Jauhi daripada kanak-kanak.
+3x 10 s Taablets
+LOT = 2O 02ogs
+CONTROLLED MEDICINE
+UBAT TERKAWAL
+Reg. No: MAL 14085013AZ 1500006460 V.1",,,no_match,,,0,0,,18284,13,false
+known_03,"DEMO MEDICINE 05
+DEMO GENERIC 05",demo-05,Demo Medicine 05,unique_exact,brand,100,1,10,6.25,5194,2,true
+known_04,"DEMO MEDICINE 09
+DEMO GENERIC 09",demo-09,Demo Medicine 09,unique_exact,brand,100,1,10,6.25,5734,2,true
+unknown_02,"Curo
+EUROXIME
+Eapollans
+1inoegs, 26 Qoyleprcflseic
+WIFZPC Beu fprads
+Foube
+Suro
+Pae lando",,,no_match,,,0,0,,22061,8,false
+unknown_03,"DEMO MEDICINE 99
+DEMO GENERIC 99",demo-09,Demo Medicine 09,fuzzy_suggestion,brand,93.8,0,10,6.25,5337,2,true

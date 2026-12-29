@@ -1,0 +1,52 @@
+{
+  "images": 20,
+  "known": 12,
+  "empty_ocr": 0,
+  "correct_leading_ids": 12,
+  "any_candidate": {
+    "tp": 12,
+    "tn": 8,
+    "fp": 0,
+    "fn": 0,
+    "accuracy_pct": 100.0,
+    "precision_pct": 100.0,
+    "recall_pct": 100.0,
+    "specificity_pct": 100.0,
+    "f1_pct": 100.0
+  },
+  "unique_exact": {
+    "tp": 12,
+    "tn": 8,
+    "fp": 0,
+    "fn": 0,
+    "accuracy_pct": 100.0,
+    "precision_pct": 100.0,
+    "recall_pct": 100.0,
+    "specificity_pct": 100.0,
+    "f1_pct": 100.0
+  },
+  "text_by_scope": {
+    "visible_text": {
+      "images": 14,
+      "chars": 448,
+      "words": 80,
+      "char_errors": 0,
+      "word_errors": 0,
+      "cer_pct": 0.0,
+      "wer_pct": 0.0
+    },
+    "full_label_recovery": {
+      "images": 2,
+      "chars": 64,
+      "words": 12,
+      "char_errors": 6,
+      "word_errors": 6,
+      "cer_pct": 9.38,
+      "wer_pct": 50.0
+    }
+  },
+  "excluded_from_full_text_scoring": 4,
+  "mean_ocr_ms": 1654,
+  "median_ocr_ms": 1056.5,
+  "mean_matching_ms": 67.193
+}

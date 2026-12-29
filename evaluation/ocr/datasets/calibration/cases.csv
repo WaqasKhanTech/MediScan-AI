@@ -1,0 +1,103 @@
+﻿case_id,category,input_text,expected_id
+C001,exact,demo medicine 03,demo-03
+C002,exact,demo medicine 05,demo-05
+C003,exact,demo medicine 07,demo-07
+C004,exact,demo medicine 09,demo-09
+C005,exact,demo generic 03,demo-03
+C006,exact,demo generic 05,demo-05
+C007,exact,demo generic 07,demo-07
+C008,exact,demo generic 09,demo-09
+C009,exact,"demo medicine 03
+demo generic 03",demo-03
+C010,exact,"demo medicine 05
+demo generic 05",demo-05
+C011,substitution_1,demo nedicine 03,demo-03
+C012,substitution_1,demo m3dicine 05,demo-05
+C013,substitution_1,demo med1cine 07,demo-07
+C014,substitution_1,demo medioine 09,demo-09
+C015,substitution_1,demo genetic 03,demo-03
+C016,substitution_1,demo gener1c 05,demo-05
+C017,substitution_1,demo generio 07,demo-07
+C018,substitution_1,demo qeneric 09,demo-09
+C019,substitution_1,demo med1cine 03,demo-03
+C020,substitution_1,demo medioine 05,demo-05
+C021,substitution_1,demo medic1ne 07,demo-07
+C022,substitution_1,demo medicime 09,demo-09
+C023,substitution_1,demo generio 03,demo-03
+C024,substitution_1,demo qeneric 05,demo-05
+C025,substitution_1,demo g3neric 07,demo-07
+C026,substitution_2,demo n3dicine 03,demo-03
+C027,substitution_2,demo m3d1cine 05,demo-05
+C028,substitution_2,demo med1oine 07,demo-07
+C029,substitution_2,demo medio1ne 09,demo-09
+C030,substitution_2,demo genet1c 03,demo-03
+C031,substitution_2,demo gener1o 05,demo-05
+C032,substitution_2,demo qenerio 07,demo-07
+C033,substitution_2,demo q3neric 09,demo-09
+C034,substitution_2,demo med1oine 03,demo-03
+C035,substitution_2,demo medio1ne 05,demo-05
+C036,substitution_2,demo medic1me 07,demo-07
+C037,substitution_2,demo medicim3 09,demo-09
+C038,substitution_2,demo qenerio 03,demo-03
+C039,substitution_2,demo q3neric 05,demo-05
+C040,substitution_2,demo g3meric 07,demo-07
+C041,substitution_3,demo n3d1cine 03,demo-03
+C042,substitution_3,demo m3d1oine 05,demo-05
+C043,substitution_3,demo med1o1ne 07,demo-07
+C044,substitution_3,demo medio1me 09,demo-09
+C045,substitution_3,demo genet1o 03,demo-03
+C046,substitution_3,demo qener1o 05,demo-05
+C047,substitution_3,demo q3nerio 07,demo-07
+C048,substitution_3,demo q3meric 09,demo-09
+C049,substitution_3,demo med1o1ne 03,demo-03
+C050,substitution_3,demo medio1me 05,demo-05
+C051,deletion,demo mdicine 03,demo-03
+C052,insertion,demo meedicine 03,demo-03
+C053,deletion,demo meicine 05,demo-05
+C054,insertion,demo meddicine 05,demo-05
+C055,deletion,demo medcine 07,demo-07
+C056,insertion,demo mediicine 07,demo-07
+C057,deletion,demo mediine 09,demo-09
+C058,insertion,demo mediccine 09,demo-09
+C059,deletion,demo gneric 03,demo-03
+C060,insertion,demo geeneric 03,demo-03
+C061,deletion,demo geeric 05,demo-05
+C062,insertion,demo genneric 05,demo-05
+C063,deletion,demo genric 07,demo-07
+C064,insertion,demo geneeric 07,demo-07
+C065,deletion,demo geneic 09,demo-09
+C066,insertion,demo generric 09,demo-09
+C067,deletion,demo meicine 03,demo-03
+C068,insertion,demo meddicine 03,demo-03
+C069,deletion,demo medcine 05,demo-05
+C070,insertion,demo mediicine 05,demo-05
+C071,identifier_conflict,demo medicine 11,
+C072,identifier_conflict,demo medicine 12,
+C073,identifier_conflict,demo medicine 13,
+C074,identifier_conflict,demo medicine 14,
+C075,identifier_conflict,demo medicine 15,
+C076,identifier_conflict,demo medicine 16,
+C077,identifier_conflict,demo medicine 17,
+C078,identifier_conflict,demo medicine 18,
+C079,identifier_conflict,demo medicine 19,
+C080,identifier_conflict,demo medicine 99,
+C081,similar_negative,demo medical 03,
+C082,similar_negative,demo machine 05,
+C083,similar_negative,demo medics 07,
+C084,similar_negative,demo medicals 09,
+C085,similar_negative,demo medicate 03,
+C086,similar_negative,demo genetic 05,
+C087,similar_negative,demo genesis 07,
+C088,similar_negative,demo general 09,
+C089,similar_negative,demo media 05,
+C090,similar_negative,demo generator 03,
+C091,unrelated,city library,
+C092,unrelated,train ticket,
+C093,unrelated,blue umbrella,
+C094,unrelated,coffee shop,
+C095,unrelated,school bag,
+C096,unrelated,sports centre,
+C097,unrelated,book store,
+C098,unrelated,paper clip,
+C099,unrelated,morning bus,
+C100,unrelated,phone charger,
