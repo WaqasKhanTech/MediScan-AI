@@ -1,0 +1,31 @@
+﻿image_id,image_path,ground_truth_text,expected_medicine_id,catalog_present,image_condition,source_group,category,reference_scope
+01_clear_medicine_box_flagyl,images/test/real/01_clear_medicine_box_flagyl.jpg,"Flagyl 400mg
+(Metronidazole)
+Antiamoebic and Anti-infective
+200 Film Coated Tablets
+SANOFI",,false,clear,flagyl,real_packaging,selected_front_latin
+02_angled_medicine_box_ponstan,images/test/real/02_angled_medicine_box_ponstan.jpg,"Pfizer
+Ponstan 250 mg
+(Mefenamic Acid)
+ANALGESIC AND ANTI-INFLAMMATORY
+WITH ANTI-PYRETIC PROPERTIES
+600 Tablets",,false,angled,ponstan,real_packaging,selected_front_latin
+03_blurry_medicine_box_amoxil,images/test/real/03_blurry_medicine_box_amoxil.jpg,"Amoxil
+(Amoxycillin)
+500 mg
+100 Capsules",,false,blurry,amoxil,real_packaging,selected_front_latin
+04_blister_strip_amoxil,images/test/real/04_blister_strip_amoxil.jpg,"gsk GlaxoSmithKline
+500mg 02/2019",,false,blister,amoxil,real_packaging,single_repeat_latin
+05_syrup_bottle_gaviscon,images/test/real/05_syrup_bottle_gaviscon.jpg,"GAVISCON
+LIQUID
+PEPPERMINT
+(ALGINATE COMPOUND)
+FAST SOOTHING RELIEF
+Heartburn & Indigestion
+Long Lasting",,false,bottle,gaviscon,real_packaging,selected_front_latin
+06_multilingual_arinac_urdu,images/test/real/06_multilingual_arinac_urdu.jpg,"ARINAC
+Forte
+(Ibuprofen/
+Pseudoephedrine HCl)
+400mg/60mg
+Abbott",,false,multilingual,arinac,real_packaging,selected_front_latin
