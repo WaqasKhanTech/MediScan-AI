@@ -4,8 +4,9 @@ import 'package:sqflite/sqflite.dart';
 
 import 'package:mediscan_ai/core/errors/app_exception.dart';
 
-import 'database_constants.dart';
 import '../../features/medicine/data/medicine_label_search_index.dart';
+import 'database_constants.dart';
+import 'medicine_reference_schema.dart';
 
 class DatabaseHelper {
   final String? _testDatabasePath;
@@ -72,6 +73,10 @@ class DatabaseHelper {
     if (version >= 3) {
       await MedicineLabelSearchIndex.createAndBackfill(db);
     }
+
+    if (version >= 4) {
+      await MedicineReferenceSchema.create(db);
+    }
   }
 
   // Upgrade an existing database safely
@@ -86,6 +91,10 @@ class DatabaseHelper {
 
     if (oldVersion < 3 && newVersion >= 3) {
       await MedicineLabelSearchIndex.createAndBackfill(db);
+    }
+
+    if (oldVersion < 4 && newVersion >= 4) {
+      await MedicineReferenceSchema.create(db);
     }
   }
 

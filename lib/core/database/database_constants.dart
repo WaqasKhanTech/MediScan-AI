@@ -4,8 +4,7 @@ class DatabaseConstants {
 
   // Database configuration
   static const String databaseName = 'mediscan.db';
-  static const int databaseVersion = 3;
-
+  static const int databaseVersion = 4;
   // Table names
   static const String medicinesTable = 'medicines';
 

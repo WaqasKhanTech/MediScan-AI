@@ -6,6 +6,7 @@ import 'package:sqflite/sqflite.dart';
 import 'package:mediscan_ai/core/database/database_constants.dart';
 import 'package:mediscan_ai/core/database/database_helper.dart';
 import 'package:mediscan_ai/core/database/medicine_seeder.dart';
+import 'package:mediscan_ai/core/database/medicine_reference_schema.dart';
 
 import 'package:mediscan_ai/features/medicine/data/medicine_label_search_index.dart';
 import 'package:mediscan_ai/features/medicine/models/medicine_label_candidate.dart';
@@ -41,7 +42,7 @@ void main() {
     await deleteDatabase(testPath);
   });
 
-  // Create the current version 3 database.
+  // Create the current database.
   Future<Database> openCurrentDatabase() async {
     final helper = DatabaseHelper.forTesting(testPath);
 
@@ -104,6 +105,9 @@ void main() {
 
         if (version >= 2) {
           await createLegacyCandidatesTable(db);
+        }
+        if (version >= 3) {
+          await MedicineLabelSearchIndex.createAndBackfill(db);
         }
       },
     );
@@ -182,16 +186,16 @@ void main() {
     return rows.map((row) => row['name'] as String).toList();
   }
 
-  group('Database Version 3 Migration Tests', () {
+  group('Database Version 4 Migration Tests', () {
     // TEST 1
-    testWidgets('Fresh database uses schema version 3', (tester) async {
+    testWidgets('Fresh database uses schema version 4', (tester) async {
       final db = await openCurrentDatabase();
 
-      expect(await db.getVersion(), 3);
+      expect(await db.getVersion(), 4);
     });
 
     // TEST 2
-    testWidgets('Fresh database creates all three tables', (tester) async {
+    testWidgets('Fresh database creates all required tables', (tester) async {
       final db = await openCurrentDatabase();
 
       final tableNames = await getTableNames(db);
@@ -202,6 +206,8 @@ void main() {
           DatabaseConstants.medicinesTable,
           DatabaseConstants.labelCandidatesTable,
           MedicineLabelSearchIndex.tableName,
+          MedicineReferenceSchema.table,
+          MedicineReferenceSchema.metadataTable,
         ]),
       );
 
@@ -224,7 +230,7 @@ void main() {
     });
 
     // TEST 3
-    testWidgets('Upgrades directly from version 1 to version 3', (
+    testWidgets('Upgrades directly from version 1 to version 4', (
       tester,
     ) async {
       final oldDb = await openLegacyDatabase(1);
@@ -233,7 +239,7 @@ void main() {
 
       final upgradedDb = await upgradeDatabase();
 
-      expect(await upgradedDb.getVersion(), 3);
+      expect(await upgradedDb.getVersion(), DatabaseConstants.databaseVersion);
 
       final tableNames = await getTableNames(upgradedDb);
 
@@ -243,6 +249,8 @@ void main() {
           DatabaseConstants.medicinesTable,
           DatabaseConstants.labelCandidatesTable,
           MedicineLabelSearchIndex.tableName,
+          MedicineReferenceSchema.table,
+          MedicineReferenceSchema.metadataTable,
         ]),
       );
 
@@ -254,7 +262,7 @@ void main() {
     });
 
     // TEST 4
-    testWidgets('Upgrades from version 2 to version 3', (tester) async {
+    testWidgets('Upgrades from version 2 to version 4', (tester) async {
       final oldDb = await openLegacyDatabase(2);
 
       expect(await oldDb.getVersion(), 2);
@@ -265,11 +273,18 @@ void main() {
 
       final upgradedDb = await upgradeDatabase();
 
-      expect(await upgradedDb.getVersion(), 3);
+      expect(await upgradedDb.getVersion(), DatabaseConstants.databaseVersion);
 
       final newTables = await getTableNames(upgradedDb);
 
-      expect(newTables, contains(MedicineLabelSearchIndex.tableName));
+      expect(
+        newTables,
+        containsAll([
+          MedicineLabelSearchIndex.tableName,
+          MedicineReferenceSchema.table,
+          MedicineReferenceSchema.metadataTable,
+        ]),
+      );
     });
 
     // TEST 5
@@ -471,5 +486,47 @@ void main() {
       // Search terms should be automatically deleted.
       expect(searchTerms, isEmpty);
     });
+
+    // TEST 11
+    testWidgets(
+      'Version 3 upgrade preserves medicines, labels and search terms',
+      (tester) async {
+        final oldDb = await openLegacyDatabase(3);
+        await MedicineSeeder.seed(oldDb);
+        await insertLegacyCandidate(oldDb);
+        final batch = oldDb.batch();
+        MedicineLabelSearchIndex.addCandidateTerms(
+          batch,
+          createTestCandidate(),
+        );
+        await batch.commit(noResult: true);
+
+        final medicines = await oldDb.query(DatabaseConstants.medicinesTable);
+        final labels = await oldDb.query(
+          DatabaseConstants.labelCandidatesTable,
+        );
+        final terms = await oldDb.query(MedicineLabelSearchIndex.tableName);
+        expect(medicines, hasLength(10));
+        expect(labels, hasLength(1));
+        expect(terms, hasLength(4));
+
+        final db = await upgradeDatabase();
+        expect(await db.getVersion(), 4);
+        expect(
+          await db.query(DatabaseConstants.medicinesTable),
+          unorderedEquals(medicines),
+        );
+        expect(
+          await db.query(DatabaseConstants.labelCandidatesTable),
+          unorderedEquals(labels),
+        );
+        expect(
+          await db.query(MedicineLabelSearchIndex.tableName),
+          unorderedEquals(terms),
+        );
+        expect(await db.query(MedicineReferenceSchema.table), isEmpty);
+        expect(await db.query(MedicineReferenceSchema.metadataTable), isEmpty);
+      },
+    );
   });
 }
